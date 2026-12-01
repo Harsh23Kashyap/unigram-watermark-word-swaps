@@ -1,0 +1,299 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/cohort-generations.jsonl": "13be153c5cbd62c7d8c099d22a70b919b4fa4f9b0949d3ba219bf97e13c5432d",
+  "results/extension/cohort-scores.json": "2ef70dc7fde0d7745039e634c0dd103ec035c73be8807a2449b66869564c3d7d",
+  "results/extension/endpoints.json": "c8dd683e87f4987459751b78b0c44e2709775b2b35dd8e9f16f7a1debe607fdd",
+  "results/extension-run.json": "3f5a69b6ac40cf59c39235e077bb9179bf6b03f9b9f852d98b7c9a0358b5a386",
+  "results/baseline/dev-generations.jsonl": "6ab5651d3f96e26595f5240d91406950f7143a0b8110d0fd27423ad57bad2a58",
+  "cache/data/wikitext-103-raw-v1-validation.parquet": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort membership: generation idx are exactly 300 to 329 in order",
+   "ok": true,
+   "detail": "30 records"
+  },
+  {
+   "name": "split: cohort disjoint from the development slice and the word pool",
+   "ok": true,
+   "detail": "dev idx 0 to 29; overlap []"
+  },
+  {
+   "name": "split: no cohort prompt text repeats or equals a development prompt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "provenance: each prompt opens a WikiText-103 validation paragraph of at least 600 characters, in file order, after every development paragraph",
+   "ok": true,
+   "detail": "lines 1530 to 1682; last development line 136"
+  },
+  {
+   "name": "counts: every text is exactly 200 valid token ids",
+   "ok": true,
+   "detail": "90 of 90"
+  },
+  {
+   "name": "identity: stored text equals the decoded token ids",
+   "ok": true,
+   "detail": "90 of 90"
+  },
+  {
+   "name": "counts: 270 score rows, one per prompt and attack, n_texts 30",
+   "ok": true,
+   "detail": "270 rows, 270 distinct, n_texts 30"
+  },
+  {
+   "name": "identity: Unigram z with no attack, recomputed from the token ids with the authors' green list",
+   "ok": true,
+   "detail": "90 of 90 texts"
+  },
+  {
+   "name": "identity: Unigram z and length after the round trip, recomputed by decode then re-tokenize",
+   "ok": true,
+   "detail": "90 of 90 texts"
+  },
+  {
+   "name": "identity: every z implies a whole number of green tokens (Unigram over n tokens, K = 2 over n - 1)",
+   "ok": true,
+   "detail": "0 of 810 row-text pairs fail"
+  },
+  {
+   "name": "endpoint primary_unigram_swap05_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+   "ok": true,
+   "detail": "mean -0.023435 vs -0.023435107593274326; interval gap 0.00e+00; class equivalent to zero"
+  },
+  {
+   "name": "endpoint mechanism_unigram_norm_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+   "ok": true,
+   "detail": "mean -1.196731 vs -1.1967308705418158; interval gap 2.22e-16; class below -margin"
+  },
+  {
+   "name": "endpoint ordering_k2_swap05_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+   "ok": true,
+   "detail": "mean -6.739657 vs -6.7396572988293695; interval gap 0.00e+00; class below -margin"
+  },
+  {
+   "name": "endpoint round_trip_unigram_retok_minus_none: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+   "ok": true,
+   "detail": "mean -0.067562 vs -0.0675624275944692; interval gap 1.39e-17; class equivalent to zero"
+  },
+  {
+   "name": "endpoint round_trip_k2_retok_minus_none: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+   "ok": true,
+   "detail": "mean -0.092619 vs -0.09261942780013387; interval gap 0.00e+00; class equivalent to zero"
+  },
+  {
+   "name": "verdict rule: ordering, H1 class, H2 and normalization flag follow PROTOCOL.md",
+   "ok": true,
+   "detail": "ordering True, H1 supported, H2 True"
+  },
+  {
+   "name": "AUC table: AUC, Hanley and McNeil SE, medians, TPR and FPR at z > 6 for 9 attacks, exact",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "hash: model and data files match environment/inputs.lock.json",
+   "ok": true,
+   "detail": "8 of 8 files"
+  },
+  {
+   "name": "hash: every sealed file matches results/freeze.json",
+   "ok": true,
+   "detail": "15 of 15 files"
+  },
+  {
+   "name": "hash: score receipt input equals the generations file, analyze receipt input equals the scores file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run record: 3 receipts exit 0, scores and endpoints point at this run's files, cohort 300 and 30",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: exchange the swap 0.5 Unigram z of prompts 301 and 300",
+   "rejected": true,
+   "failed_checks": [
+    "identity: every z implies a whole number of green tokens (Unigram over n tokens, K = 2 over n - 1)",
+    "endpoint primary_unigram_swap05_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal"
+   ]
+  },
+  {
+   "name": "reorder: rotate the Unigram texts by one prompt in the generations file",
+   "rejected": true,
+   "failed_checks": [
+    "identity: Unigram z with no attack, recomputed from the token ids with the authors' green list",
+    "identity: Unigram z and length after the round trip, recomputed by decode then re-tokenize"
+   ]
+  },
+  {
+   "name": "score change: one extra green token in the swap 0.5 Unigram score of prompt 302",
+   "rejected": true,
+   "failed_checks": [
+    "endpoint primary_unigram_swap05_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal"
+   ]
+  },
+  {
+   "name": "membership change: prompt 329 replaced by development prompt 29",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership: generation idx are exactly 300 to 329 in order",
+    "split: cohort disjoint from the development slice and the word pool",
+    "split: no cohort prompt text repeats or equals a development prompt",
+    "provenance: each prompt opens a WikiText-103 validation paragraph of at least 600 characters, in file order, after every development paragraph",
+    "counts: 270 score rows, one per prompt and attack, n_texts 30",
+    "identity: Unigram z with no attack, recomputed from the token ids with the authors' green list",
+    "identity: Unigram z and length after the round trip, recomputed by decode then re-tokenize",
+    "endpoints: recomputed from score rows"
+   ]
+  },
+  {
+   "name": "membership change: prompt 315 dropped from generations and scores",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership: generation idx are exactly 300 to 329 in order",
+    "counts: every text is exactly 200 valid token ids",
+    "identity: stored text equals the decoded token ids",
+    "counts: 270 score rows, one per prompt and attack, n_texts 30",
+    "identity: Unigram z with no attack, recomputed from the token ids with the authors' green list",
+    "identity: Unigram z and length after the round trip, recomputed by decode then re-tokenize",
+    "endpoints: recomputed from score rows"
+   ]
+  },
+  {
+   "name": "label flip: plain and Unigram labels exchanged for prompt 301 in both files",
+   "rejected": true,
+   "failed_checks": [
+    "endpoint primary_unigram_swap05_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+    "endpoint mechanism_unigram_norm_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal",
+    "AUC table: AUC, Hanley and McNeil SE, medians, TPR and FPR at z > 6 for 9 attacks, exact"
+   ]
+  },
+  {
+   "name": "endpoint change: primary mean reported as 0.0",
+   "rejected": true,
+   "failed_checks": [
+    "endpoint primary_unigram_swap05_minus_retok: n, mean, SD and share unchanged exact; bootstrap interval within 0.03; class equal"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.023435107593274326,
+  "primary_unigram_swap05_minus_retok": {
+   "n": 30,
+   "mean": -0.023435107593274326,
+   "ci95": [
+    -0.05776016859570164,
+    0.0
+   ],
+   "sd": 0.08411369541222213,
+   "share_exactly_zero": 0.9,
+   "class": "equivalent to zero"
+  },
+  "mechanism_unigram_norm_minus_retok": {
+   "n": 30,
+   "mean": -1.1967308705418158,
+   "ci95": [
+    -1.644487641845428,
+    -0.7292172462188399
+   ],
+   "sd": 1.2931265750904593,
+   "share_exactly_zero": 0.0,
+   "class": "below -margin"
+  },
+  "ordering_k2_swap05_minus_retok": {
+   "n": 30,
+   "mean": -6.7396572988293695,
+   "ci95": [
+    -7.110160595452681,
+    -6.352984412190608
+   ],
+   "sd": 1.0807707760510445,
+   "share_exactly_zero": 0.0,
+   "class": "below -margin"
+  },
+  "round_trip_unigram_retok_minus_none": {
+   "n": 30,
+   "mean": -0.0675624275944692,
+   "ci95": [
+    -0.11855438824769302,
+    -0.023064557419306214
+   ],
+   "sd": 0.13602247435715722,
+   "share_exactly_zero": 0.5333333333333333,
+   "class": "equivalent to zero"
+  },
+  "round_trip_k2_retok_minus_none": {
+   "n": 30,
+   "mean": -0.09261942780013387,
+   "ci95": [
+    -0.15707989428136215,
+    -0.03620357305477578
+   ],
+   "sd": 0.17107019001921317,
+   "share_exactly_zero": 0.6,
+   "class": "equivalent to zero"
+  },
+  "ordering_holds": true,
+  "verdict_class": "supported",
+  "h2_holds": true,
+  "auc": {
+   "none@0.0": {
+    "unigram": 1.0,
+    "k2": 1.0
+   },
+   "retok@0.0": {
+    "unigram": 1.0,
+    "k2": 1.0
+   },
+   "swap@0.1": {
+    "unigram": 1.0,
+    "k2": 1.0
+   },
+   "swap@0.3": {
+    "unigram": 1.0,
+    "k2": 1.0
+   },
+   "swap@0.5": {
+    "unigram": 1.0,
+    "k2": 0.9955555555555555
+   },
+   "norm@0.0": {
+    "unigram": 1.0,
+    "k2": 0.9977777777777778
+   },
+   "norm_swap@0.1": {
+    "unigram": 1.0,
+    "k2": 0.9977777777777778
+   },
+   "norm_swap@0.3": {
+    "unigram": 1.0,
+    "k2": 0.8838888888888888
+   },
+   "norm_swap@0.5": {
+    "unigram": 1.0,
+    "k2": 0.7794444444444445
+   }
+  },
+  "plain_text_diagnostic": {
+   "plain_green_share_no_attack": 0.37966666666666665,
+   "green_list_share_of_vocab": 0.499990051137155,
+   "ten_most_common_plain_tokens_green": 1,
+   "ten_most_common_plain_tokens_share_of_plain": 0.21783333333333332,
+   "note": "diagnostic only, not a check: explains a negative median plain Unigram z if common tokens are red"
+  }
+ },
+ "not_checked": [
+  "K = 2 z from token ids (the package's own 64-bit hash is not in the paper)",
+  "swap and normalization rows from token ids (the attack code is the package's; checked only through whole green counts and the endpoints)",
+  "the 4-sentence prompt rule and the replacement-word pool contents"
+ ]
+}

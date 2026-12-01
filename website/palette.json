@@ -1,0 +1,30 @@
+{
+ "pairs": [
+  {"name": "light ink on paper", "fg": "#1f241e", "bg": "#fbfaf6", "kind": "text"},
+  {"name": "light ink on surface", "fg": "#1f241e", "bg": "#f3f4ee", "kind": "text"},
+  {"name": "light muted on paper", "fg": "#50574d", "bg": "#fbfaf6", "kind": "text"},
+  {"name": "light muted on surface", "fg": "#50574d", "bg": "#f3f4ee", "kind": "text"},
+  {"name": "light green ink on paper", "fg": "#17703a", "bg": "#fbfaf6", "kind": "text"},
+  {"name": "light green ink on surface", "fg": "#17703a", "bg": "#f3f4ee", "kind": "text"},
+  {"name": "light K = 2 text on paper", "fg": "#4f5e85", "bg": "#fbfaf6", "kind": "text"},
+  {"name": "light K = 2 text on surface", "fg": "#4f5e85", "bg": "#f3f4ee", "kind": "text"},
+  {"name": "light green mark on paper", "fg": "#22a054", "bg": "#fbfaf6", "kind": "ui"},
+  {"name": "light green mark on surface", "fg": "#22a054", "bg": "#f3f4ee", "kind": "ui"},
+  {"name": "light K = 2 mark on surface", "fg": "#4f5e85", "bg": "#f3f4ee", "kind": "ui"},
+  {"name": "light line on paper", "fg": "#6b7266", "bg": "#fbfaf6", "kind": "ui"},
+  {"name": "light line on surface", "fg": "#6b7266", "bg": "#f3f4ee", "kind": "ui"},
+  {"name": "dark ink on paper", "fg": "#e5e8df", "bg": "#141915", "kind": "text"},
+  {"name": "dark ink on surface", "fg": "#e5e8df", "bg": "#1c221d", "kind": "text"},
+  {"name": "dark muted on paper", "fg": "#a9b0a3", "bg": "#141915", "kind": "text"},
+  {"name": "dark muted on surface", "fg": "#a9b0a3", "bg": "#1c221d", "kind": "text"},
+  {"name": "dark green ink on paper", "fg": "#74d69a", "bg": "#141915", "kind": "text"},
+  {"name": "dark green ink on surface", "fg": "#74d69a", "bg": "#1c221d", "kind": "text"},
+  {"name": "dark K = 2 text on paper", "fg": "#a3b3da", "bg": "#141915", "kind": "text"},
+  {"name": "dark K = 2 text on surface", "fg": "#a3b3da", "bg": "#1c221d", "kind": "text"},
+  {"name": "dark green mark on paper", "fg": "#3fbf6e", "bg": "#141915", "kind": "ui"},
+  {"name": "dark green mark on surface", "fg": "#3fbf6e", "bg": "#1c221d", "kind": "ui"},
+  {"name": "dark K = 2 mark on surface", "fg": "#a3b3da", "bg": "#1c221d", "kind": "ui"},
+  {"name": "dark line on paper", "fg": "#8d9688", "bg": "#141915", "kind": "ui"},
+  {"name": "dark line on surface", "fg": "#8d9688", "bg": "#1c221d", "kind": "ui"}
+ ]
+}

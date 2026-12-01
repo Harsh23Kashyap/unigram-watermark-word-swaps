@@ -1,0 +1,9 @@
+{
+ "slug": "study-037",
+ "institution": "Carnegie Mellon University",
+ "area": "LLM text watermarking: green-list detection under editing attacks",
+ "accent": "#22a054",
+ "type_pairing": "Big Caslon headings / Charter text / Menlo z-scores and counts",
+ "archetype": "tally-sheet split: question, paper result and the study's setting block beside one saved text drawn as its green tally",
+ "signature": "green tally: one saved text's scored tokens as square ticks, filled for green-list tokens, before and after word swaps for Unigram and K = 2"
+}

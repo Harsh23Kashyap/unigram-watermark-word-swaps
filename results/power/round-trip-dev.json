@@ -1,0 +1,39 @@
+{
+ "source": "results/baseline/dev-generations.jsonl and results/power/dev-scores-extension-v2.json",
+ "n": 30,
+ "round_trip_identical_ids": {
+  "plain": 16,
+  "unigram": 18,
+  "k2": 21
+ },
+ "unigram_retok0.0_minus_none": {
+  "mean": -0.14074814469244104,
+  "sd": 0.26789267971981306,
+  "exactly_zero": 19
+ },
+ "unigram_swap0.5_minus_none": {
+  "mean": -0.22452975334382674,
+  "sd": 0.3165992799052978,
+  "exactly_zero": 13
+ },
+ "unigram_swap0.5_minus_retok": {
+  "mean": -0.08378160865138569,
+  "sd": 0.1897398981696659,
+  "exactly_zero": 21
+ },
+ "k2_retok0.0_minus_none": {
+  "mean": -0.07421908252389932,
+  "sd": 0.20415638016416313,
+  "exactly_zero": 23
+ },
+ "k2_swap0.5_minus_none": {
+  "mean": -6.293989792896112,
+  "sd": 1.4277390548896243,
+  "exactly_zero": 0
+ },
+ "k2_swap0.5_minus_retok": {
+  "mean": -6.219770710372213,
+  "sd": 1.4956919537377136,
+  "exactly_zero": 0
+ }
+}

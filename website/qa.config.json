@@ -1,0 +1,129 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "green-tally-prefs"
+  ],
+  "steps": [
+    {
+      "name": "inspect this text opens the application",
+      "actions": [
+        {
+          "click": "#inspect"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#case"
+        }
+      ]
+    },
+    {
+      "name": "select prompt 315",
+      "actions": [
+        {
+          "select": [
+            "#case",
+            "315"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#compare",
+            "Prompt 315"
+          ]
+        },
+        {
+          "text": [
+            "#example-case",
+            "Prompt 315"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compare normalization",
+      "actions": [
+        {
+          "select": [
+            "#cond-b",
+            "norm@0.0"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#compare",
+            "Normalization"
+          ]
+        },
+        {
+          "count": [
+            "#score-rows tr.picked",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open the extension chart",
+      "actions": [
+        {
+          "click": "#extension summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#chart svg"
+        }
+      ]
+    },
+    {
+      "name": "open methods",
+      "actions": [
+        {
+          "click": "#methods summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#methods .body p"
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "export": {
+    "before": [
+      {
+        "click": "#inspect"
+      }
+    ],
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "minTabStops": 8
+}

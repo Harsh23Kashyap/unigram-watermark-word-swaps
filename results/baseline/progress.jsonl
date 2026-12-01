@@ -1,0 +1,4 @@
+{"step": "generate", "event": "start"}
+{"step": "generate", "event": "end", "returncode": 0, "seconds": 511.675}
+{"step": "score", "event": "start"}
+{"step": "score", "event": "end", "returncode": 0, "seconds": 24.53}

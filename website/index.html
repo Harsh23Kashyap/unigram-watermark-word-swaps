@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Green tally: does a fixed green list survive word swaps?</title>
+  <meta name="description" content="An independent small-scale study of Unigram-Watermark: what the paper reports about word edits, what we reproduced with GPT-2 small, and a saved-text inspector.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so no numbers are shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <p class="byline">Independent study of Zhao, Ananth, Li and Wang, ICLR 2024</p>
+          <h1 id="question">Does a fixed green list survive word swaps?</h1>
+          <h2 class="setting">The paper: LLaMA-7B on OpenGen and LFQA</h2>
+          <p>Unigram-Watermark nudges a language model toward one fixed, secret half of its vocabulary, the green list. A detector counts the green tokens in a text and turns the count into a z-score. The paper proves that a bounded number of edits can move that score only a bounded amount, and compares it with KGW+23, called K = 2 here, whose green list changes with the previous token.</p>
+          <p>With LLaMA-7B under word swaps at rate 0.5, the paper reports Unigram AUC above K = 2 AUC by 0.279 on OpenGen and 0.276 on LFQA.</p>
+          <div class="study-block">
+            <h2 class="setting">Our study: GPT-2 small, 30 evaluation prompts, 200 tokens each</h2>
+            <p class="setup-note">This study used a smaller model, shorter texts and a swap written here that keeps every space and punctuation mark in place. <a href="#methods">How this setup differs from the paper</a></p>
+            <p class="claim" data-claim="C1"></p>
+            <p class="claim" data-claim="C3"></p>
+          </div>
+        </div>
+        <figure class="example" aria-labelledby="example-title">
+          <h2 id="example-title" class="example-title">One saved text, counted</h2>
+          <p class="example-case" id="example-case"></p>
+          <div class="tally-grid" id="example-tallies"></div>
+          <figcaption>Filled squares are tokens the detector counted as green; hollow squares are the other scored tokens. Squares show counts, not token positions. Values from results/extension/cohort-scores.json.</figcaption>
+          <div class="actions">
+            <a class="button primary" href="#application" id="inspect">Inspect this text</a>
+            <button id="play" type="button">Play the swap rates</button>
+            <button id="pause" type="button" disabled>Pause</button>
+          </div>
+          <p id="playstate" class="playstate" aria-live="polite">Playback stopped</p>
+        </figure>
+      </section>
+
+      <details id="paper">
+        <summary>The paper: what it set out to do and how it works</summary>
+        <div class="body">
+          <h3>Aim</h3>
+          <p>Mark text from a language model so a detector holding a key can find it later, even after someone edits the text, and prove how much editing the mark can take.</p>
+          <h3>Method in plain terms</h3>
+          <p>The vocabulary is split once, with a secret key, into a green half and a red half. While the model writes, every green token gets a fixed bonus to its logit, so watermarked text holds more green tokens than chance. Detection needs only the key: count the green tokens, compare the count with what unmarked text would give, and report a z-score.</p>
+          <p>Because the green list never depends on position or context, reordering words leaves every token checked against the same list. K = 2 draws a new green list at every step from the previous token, so moving words changes which list a token is checked against.</p>
+          <h3>What the paper tests</h3>
+          <p>It measures detection AUC for Unigram and K = 2 after word swaps, deletions and replacements on OpenGen and LFQA prompts with LLaMA-7B, and the z-score separation of watermarked and plain text. Its attack code is not released.</p>
+        </div>
+      </details>
+
+      <details id="reproduction">
+        <summary>Our reproduction: GPT-2 small, 30 development prompts</summary>
+        <div class="body">
+          <h3>What we ran</h3>
+          <p>We ran the swap comparison at small scale: GPT-2 small in place of LLaMA-7B, OpenGen-style prompts rebuilt from WikiText-103, 200 new tokens per text, the authors' Unigram green list and our own K = 2.</p>
+          <h3>How close we came</h3>
+          <p class="claim" data-claim="C7"></p>
+          <p class="claim" data-claim="C8"></p>
+          <p>So the AUC comparison could not be tested at this length, while the z-scores still show the paper's ordering.</p>
+        </div>
+      </details>
+
+      <details id="extension">
+        <summary>Our extension: GPT-2 small, 30 evaluation prompts, separator-preserving swaps</summary>
+        <div class="body">
+          <h3>Question tested</h3>
+          <p>If a swap moves whole words and leaves every space and punctuation mark where it was, does the Unigram score move at all? The plan, the margin and the analysis were sealed before the evaluation prompts were generated. Each edited text is compared with the same text after a no-edit round trip.</p>
+          <h3>Result against the sealed margin</h3>
+          <p class="claim" data-claim="C2"></p>
+          <figure class="chart-figure">
+            <figcaption id="chart-title">Change in z from the round trip to word swaps at rate 0.5, one mark per evaluation text (30 Unigram, 30 K = 2). Marks at the same value stack upward; the pale band is the sealed margin.</figcaption>
+            <div class="scroll-region" role="region" aria-labelledby="chart-title" tabindex="0" id="chart"></div>
+          </figure>
+          <h3>Round trip, normalization and AUC</h3>
+          <p class="claim" data-claim="C4"></p>
+          <p class="claim" data-claim="C5"></p>
+          <p class="claim" data-claim="C6"></p>
+        </div>
+      </details>
+
+      <details id="application">
+        <summary>Application: inspect and compare one of the 30 evaluation texts</summary>
+        <div class="body">
+          <p>Pick one of the 30 evaluation texts, read it, compare its scores under two conditions and export the comparison. The export carries the data hash and claim ids, and <code>website/tools/check_export.py</code> checks it against the site's data.</p>
+          <div class="controls">
+            <div class="field">
+              <label for="case">Saved text</label>
+              <select id="case"></select>
+            </div>
+            <div class="field">
+              <label for="cond-a">Condition A</label>
+              <select id="cond-a"></select>
+            </div>
+            <div class="field">
+              <label for="cond-b">Condition B</label>
+              <select id="cond-b"></select>
+            </div>
+          </div>
+          <div id="compare" class="compare" aria-live="polite"></div>
+          <div class="tally-grid" id="compare-tallies"></div>
+          <div class="actions">
+            <button id="export" type="button" class="primary">Export this comparison</button>
+          </div>
+          <h3>Evidence for this text</h3>
+          <div class="evidence">
+            <p class="label">Prompt (WikiText-103 spacing kept as stored)</p>
+            <blockquote id="prompt-text"></blockquote>
+            <p class="label">Unigram watermarked continuation</p>
+            <div class="scroll-region text-region" role="region" aria-label="Unigram watermarked continuation" tabindex="0"><p id="unigram-text"></p></div>
+          </div>
+          <div class="scroll-region" role="region" aria-labelledby="table-caption" tabindex="0">
+            <table class="scores">
+              <caption id="table-caption">z-score and green tokens for this text under every scored condition</caption>
+              <thead><tr><th scope="col">Condition</th><th scope="col">Unigram z</th><th scope="col">Unigram green</th><th scope="col">K = 2 z</th><th scope="col">K = 2 green</th></tr></thead>
+              <tbody id="score-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details id="methods">
+        <summary>Methods and limits</summary>
+        <div class="body">
+          <h3>How this setup differs from the paper</h3>
+          <p>This study used GPT-2 small and its tokenizer, OpenGen-style prompts rebuilt from WikiText-103, 200 new tokens per text, and a swap written here that moves words and keeps separators in place. The negative class for AUC is plain GPT-2 text from the same prompt under the same attack.</p>
+          <p class="claim" data-claim="C11"></p>
+          <h3>Not run</h3>
+          <p class="claim" data-claim="C12"></p>
+        </div>
+      </details>
+
+      <details id="evidence">
+        <summary>Evidence: validation and clean rerun of the 30 evaluation prompts</summary>
+        <div class="body">
+          <p class="claim" data-claim="C9"></p>
+          <p class="claim" data-claim="C10"></p>
+          <p>Every claim on this page is inserted from claims.json with its evidence label. Per-text values come from results/extension/cohort-scores.json, projected by build/project_data.py and compared back by build/check_projection.py.</p>
+        </div>
+      </details>
+
+      <details id="sources">
+        <summary>Sources and licenses</summary>
+        <div class="body">
+          <ul class="sources">
+            <li>Paper: Zhao, Ananth, Li, Wang, "Provable Robust Watermarking for AI-Generated Text", <a href="https://arxiv.org/abs/2306.17439">arXiv 2306.17439</a>, version 2, ICLR 2024.</li>
+            <li>Unigram-Watermark code, <a href="https://github.com/XuandongZhao/Unigram-Watermark">github.com/XuandongZhao/Unigram-Watermark</a>, commit b96cdb4, MIT license. The green list follows its gptwm.py.</li>
+            <li>GPT-2 small, <a href="https://huggingface.co/openai-community/gpt2">openai-community/gpt2</a>, revision 607a30d, MIT license.</li>
+            <li>WikiText-103 validation split, <a href="https://huggingface.co/datasets/Salesforce/wikitext">Salesforce/wikitext</a>, revision b08601e, CC BY-SA 3.0 and GFDL.</li>
+            <li>KGW+23 is reimplemented here; its own code (Apache License 2.0) was not used.</li>
+            <li>Design review used Unslop by Damir Sokolovsky, CC BY 4.0, commit 620163e.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Provable Robust Watermarking for AI-Generated Text"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

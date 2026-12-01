@@ -1,0 +1,10 @@
+# Structural numbers shown on the page that are not results
+# publication year and arXiv identifier of the paper
+2024
+2306.17439
+# license versions
+3.0
+4.0
+2.0
+# attack rate setting used in condition names
+0.1

@@ -1,0 +1,2 @@
+issued 2026-12-01T16:29:22+0530
+no exit or finished line was written; the session that issued this attempt ended (orchestrator note: network outage); results/rerun/ did not exist at 2026-12-01T17:06:47+0530, so rerun.py never started

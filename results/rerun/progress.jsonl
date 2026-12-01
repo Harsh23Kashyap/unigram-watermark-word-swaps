@@ -1,0 +1,8 @@
+{"event": "env", "env_keys": ["HF_DATASETS_OFFLINE", "HF_HOME", "HF_HUB_OFFLINE", "HOME", "LANG", "PATH", "PYTHONDONTWRITEBYTECODE", "PYTHONNOUSERSITE", "PYTHONPYCACHEPREFIX", "TMPDIR", "TOKENIZERS_PARALLELISM", "TORCH_HOME", "TRANSFORMERS_OFFLINE", "USER", "XDG_CACHE_HOME"], "scratch": "/var/folders/mk/qpdvwsv52lx8ls29zbm0frvh0000gq/T/study037-rerun-2qallqy7"}
+{"step": "generate", "event": "start"}
+{"step": "generate", "event": "end", "returncode": 0, "seconds": 240.348}
+{"step": "score", "event": "start"}
+{"step": "score", "event": "end", "returncode": 0, "seconds": 10.407}
+{"step": "analyze", "event": "start"}
+{"step": "analyze", "event": "end", "returncode": 0, "seconds": 6.177}
+{"event": "done", "exit_code": 0, "pyc_files_written": 0}

@@ -1,0 +1,2725 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Under word swaps at rate 0.5 that keep every word and separator, the Unigram z-score of 30 GPT-2 small texts changed by a mean of -0.023 (95% interval -0.058 to 0.000) relative to the same text after a no-edit round trip; 27 of 30 did not change at all.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.5",
+    "30",
+    "-0.023",
+    "95%",
+    "-0.058",
+    "0.000",
+    "27"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "That interval lies inside the margin fixed in the sealed protocol, plus or minus 0.25 z (1.8 green tokens in 200), so the primary hypothesis is supported; its half-width, 0.029, is inside the 0.10 precision floor.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.25",
+    "1.8",
+    "200",
+    "0.029",
+    "0.10"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Under the same swaps, the K = 2 watermark's z-score changed by a mean of -6.74 (95% interval -7.11 to -6.35), and 0 of 30 texts kept their score.",
+   "label": "clean rerun",
+   "display_values": [
+    "2",
+    "-6.74",
+    "95%",
+    "-7.11",
+    "-6.35",
+    "0",
+    "30"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Decoding and re-tokenizing with no edit changed the Unigram z by a mean of -0.068 (95% interval -0.119 to -0.023; 16 of 30 unchanged) and the K = 2 z by -0.093 (-0.157 to -0.036; 18 of 30 unchanged), so every edit is compared with that round trip.",
+   "label": "clean rerun",
+   "display_values": [
+    "-0.068",
+    "95%",
+    "-0.119",
+    "-0.023",
+    "16",
+    "30",
+    "2",
+    "-0.093",
+    "-0.157",
+    "-0.036",
+    "18"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Normalization alone (lowercase, keep only a to z and spaces) changed the Unigram z by a mean of -1.20 (95% interval -1.64 to -0.73, n = 30), but Unigram AUC under normalization stayed at 1.000.",
+   "label": "clean rerun",
+   "display_values": [
+    "-1.20",
+    "95%",
+    "-1.64",
+    "-0.73",
+    "30",
+    "1.000"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Unigram AUC was 1.000 in 9 of 9 attack conditions; K = 2 AUC was 0.996 under swaps at 0.5 and fell to 0.884 (SE 0.045) and 0.779 (SE 0.060) only when normalization was followed by swaps at 0.3 and 0.5.",
+   "label": "clean rerun",
+   "display_values": [
+    "1.000",
+    "9",
+    "2",
+    "0.996",
+    "0.5",
+    "0.884",
+    "0.045",
+    "0.779",
+    "0.060",
+    "0.3"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On a 30-prompt development slice the paper's AUC comparison was not reproduced: under swaps at 0.5 the Unigram minus K = 2 AUC gap was 0.013, against 0.279 (OpenGen) and 0.276 (LFQA) in the paper with LLaMA-7B, because AUC saturates at 200 tokens with GPT-2 small.",
+   "label": "actual local execution",
+   "display_values": [
+    "30",
+    "0.5",
+    "2",
+    "0.013",
+    "0.279",
+    "0.276",
+    "7",
+    "200"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "In the same slice the ordering showed in z-scores: under swaps at 0.5 the median watermarked z fell from 10.00 to 3.22 for K = 2 and moved from 8.20 to 8.06 for Unigram.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.5",
+    "10.00",
+    "3.22",
+    "2",
+    "8.20",
+    "8.06"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separately written validator that imports none of the package's code recomputed the 5 paired endpoints and the AUC table from the raw outputs, passed 21 of 21 checks and rejected 7 of 7 planted corruptions; it did not recompute the K = 2, swap or normalization scores from token ids.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "5",
+    "21",
+    "7",
+    "2"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun on the same machine and lockfile regenerated all 30 prompts and matched exactly: 18,000 of 18,000 token ids and 270 of 270 score rows.",
+   "label": "clean rerun",
+   "display_values": [
+    "30",
+    "18,000",
+    "270"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The paper reports Unigram AUC of 0.959 to 0.978 under random swaps with LLaMA-7B; this setup differs in model, tokenizer, prompts, length and swap code, and the paper's attack code is not released, so where that loss comes from was not tested here.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.959",
+    "0.978",
+    "7"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Not run: the paper's OpenGen and LFQA files, LLaMA-7B and GPT2-XL, synonym replacement, KGW+23's own code, deletion and replacement on the evaluation prompts, and a rerun on a second machine.",
+   "label": "unrun",
+   "display_values": [
+    "7",
+    "2",
+    "23"
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "key": "none@0.0",
+   "name": "No edit"
+  },
+  {
+   "key": "retok@0.0",
+   "name": "Round trip (decode and re-tokenize, no edit)"
+  },
+  {
+   "key": "swap@0.1",
+   "name": "Word swaps at rate 0.1"
+  },
+  {
+   "key": "swap@0.3",
+   "name": "Word swaps at rate 0.3"
+  },
+  {
+   "key": "swap@0.5",
+   "name": "Word swaps at rate 0.5"
+  },
+  {
+   "key": "norm@0.0",
+   "name": "Normalization (lowercase, a to z and spaces)"
+  },
+  {
+   "key": "norm_swap@0.1",
+   "name": "Normalization, then swaps at rate 0.1"
+  },
+  {
+   "key": "norm_swap@0.3",
+   "name": "Normalization, then swaps at rate 0.3"
+  },
+  {
+   "key": "norm_swap@0.5",
+   "name": "Normalization, then swaps at rate 0.5"
+  }
+ ],
+ "margin_z": 0.25,
+ "cases": [
+  {
+   "idx": 300,
+   "prompt": "There are nine Twin @-@ Pyramid Complexes at Tikal , one of which was completely dismantled in ancient times and some others were partly destroyed . They vary in size but consist of two pyramids facing each other on an east \u2013 west axis .",
+   "text_unigram": " Two's means 'the level face.'\" Hyde explains that building one Pyramid was likely of medieval Egyptian design or helped establish more complex structures until then\u2013\"the Pyramid Type consisted of multiple wood panels, metal cages mounted for manger nests and steelshelle to sprinkle food on and draw water from then soil so as to fertilize those five large pyramids.\"\n\nThe basic concept of Pyramid Design and Hieroglyphic Literature depicts complex pyramids as squares or triangles with interior walls and exterior wall tops contributing vertical patterns. The Egyptian buildings pattern was so detailed it was replicated across many mosaic sites around the world\u2013at Machu Picchu Mountain and Uxmal Temple as well as at St George's Gate. For example, in 1895 one Moorish man named Wilfried one of the first pyramids to be built topped of steel and decorated with red spray paint and open windows, linking buildings and many monuments. In 1924 one pyramidal and veneer building at Mekha made from 23",
+   "text_k2": "\nElite Club the Mahoo stronghold was formerly destroyed in 70 B.C. by Japanese encroachments . Below is the last of those domed domes (seen here at . So are now one of the most brilliant domes in Egypt ). .\nIslam returns (in all three periods) so new sites and buildings are uncovered from the Mejim Desert . Uncapped mountains have been created in southern Sinai in comparison with recent efforts. As mentioned , Egyptian meteorologists said that the ground below remained stable even after 31 A.M and an explosive was released in mid-Egypt , with debris landing in center of that date .\n . by Petra Arabidze (4/17/02 , also called Fraz (\" of Egypt\") or Free Land Diplomats )\nThe place of the Ka'ad fi-ad \u2013 of the type found at the top of Isis' Palace in St. Paul [\n\n\nThe main pyramid cemetery (on a small scale) at Ephes",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 10.704106195625872,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 156,
+     "green_k2": 175
+    },
+    "retok@0.0": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 10.330822248246898,
+     "n_unigram": 199,
+     "n_k2": 197,
+     "green_unigram": 154,
+     "green_k2": 171
+    },
+    "swap@0.1": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 8.571428571428571,
+     "n_unigram": 199,
+     "n_k2": 196,
+     "green_unigram": 154,
+     "green_k2": 158
+    },
+    "swap@0.3": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 6.0,
+     "n_unigram": 199,
+     "n_k2": 196,
+     "green_unigram": 154,
+     "green_k2": 140
+    },
+    "swap@0.5": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 3.411211461689767,
+     "n_unigram": 199,
+     "n_k2": 198,
+     "green_unigram": 154,
+     "green_k2": 123
+    },
+    "norm@0.0": {
+     "z_unigram": 5.803810000880094,
+     "z_k2": 4.166190448976481,
+     "n_unigram": 190,
+     "n_k2": 168,
+     "green_unigram": 135,
+     "green_k2": 111
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 5.803810000880094,
+     "z_k2": 3.086066999241838,
+     "n_unigram": 190,
+     "n_k2": 168,
+     "green_unigram": 135,
+     "green_k2": 104
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 5.803810000880094,
+     "z_k2": 1.3887301496588271,
+     "n_unigram": 190,
+     "n_k2": 168,
+     "green_unigram": 135,
+     "green_k2": 93
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 5.803810000880094,
+     "z_k2": 0.5416762627738958,
+     "n_unigram": 190,
+     "n_k2": 167,
+     "green_unigram": 135,
+     "green_k2": 87
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.919610786557131
+   }
+  },
+  {
+   "idx": 301,
+   "prompt": "Temple I ( also known as the Temple of Ah Cacao or Temple of the Great Jaguar ) is a funerary pyramid dedicated to Jasaw Chan K 'awil , who was entombed in the structure in AD 734 , the pyramid was completed around 740 \u2013 750 . The temple rises 47 metres ( 154 ft ) high .",
+   "text_unigram": " The ephemeral figure above the palace room contains the remains of at least 30 disciples and according to local legends at least 22 disciples and two monasteries.\nNotable Members : One Chan Kajung Chee from Kanjo Temple , another Wang Sung Cho from Ma Ti Wan Temple and five Sung Changma from Kamga Temple.\nRemoved Members : The Temple and many party members being removed from neighboring temples often became those housewives or famous family members their seven sons or daughters had once went to go home from and so some lost their place in that time and fell off of the occasion; some managed to stay however and remained open for some time till it was deemed their task to return home; some so many temples were closed and filled with chalets and people sealed in places such as temples and houses \u00a0 or in smoknam houses as well as certain camps and brothels surrounding those places..\n\u00a0 Addict : The itha received at a nobleman temple for permission was sung and",
+   "text_k2": " The vast majority of the temples are rhodium-rich but have been separated into two main sections: the sanctuary and temple blocks. Temple blocks are open-topped ceramic dishes so that any entelechy from the human body can enter, as well as ensuring that water escapes from each chamber for safe passage through the temple. The human body is completely surrounded by the sanctuary. The sanctuary resides at its centre with the human body holding the offerings for sacrifice in its upper center. The human body is placed on top of moths on it's wings. A ritual to seal by shooting fire can take place around every four hours. Anyone that has said that they would kill the Goddess in remembrance of God could be liable to follow this fundamental pattern of worship.\n\nThe altar and temples are often very large, being so large that only a small part of them were lit or cedars. The altar were designed in one of four regions called Castian or Shanoth (the vast majority of",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 159,
+     "green_k2": 172
+    },
+    "retok@0.0": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 10.091500574165561,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 159,
+     "green_k2": 170
+    },
+    "swap@0.1": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 7.106690545187015,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 158,
+     "green_k2": 149
+    },
+    "swap@0.3": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 3.411211461689767,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 159,
+     "green_k2": 123
+    },
+    "swap@0.5": {
+     "z_unigram": 7.97040545920216,
+     "z_k2": 4.264014327112209,
+     "n_unigram": 201,
+     "n_k2": 198,
+     "green_unigram": 157,
+     "green_k2": 129
+    },
+    "norm@0.0": {
+     "z_unigram": 6.418059625907361,
+     "z_k2": 8.250565023343546,
+     "n_unigram": 188,
+     "n_k2": 181,
+     "green_unigram": 138,
+     "green_k2": 146
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.418059625907361,
+     "z_k2": 7.209953218597514,
+     "n_unigram": 188,
+     "n_k2": 181,
+     "green_unigram": 138,
+     "green_k2": 139
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.037361629862456,
+     "z_k2": 4.088117804359415,
+     "n_unigram": 189,
+     "n_k2": 181,
+     "green_unigram": 136,
+     "green_k2": 118
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.272194634409466,
+     "z_k2": 1.7095765363684825,
+     "n_unigram": 188,
+     "n_k2": 181,
+     "green_unigram": 137,
+     "green_k2": 102
+    }
+   },
+   "chart": {
+    "d_unigram": -0.37345455879910006,
+    "d_k2": -5.827486247053352
+   }
+  },
+  {
+   "idx": 302,
+   "prompt": "Temple 33 was a funerary pyramid erected over the tomb of Siyaj Chan K 'awiil I ( known as Burial 48 ) in the North Acropolis . It started life in the Early Classic as a wide basal platform decorated with large stucco masks that flanked the stairway .",
+   "text_unigram": " There was an Aztec gymnastic level dedicated to Wang Ji Lu 1 who was a daughter of Tang. She was awarded the talisman ' Hung Atlai and laid place at Sujusa Tower on 5 October 1996 and raised near Wu Kung Temple at Han Chao Dai'(Tibet)' by Wu Ji Lu 9 and was as famous as Osiris III if her era had not gone down the gulags. Two temples dedicated to Osiris III at Tian'iwan III perfunctorially housed the three temples at Tian'iwan III , and when Wu Ji Lu 9 died, its memorial was inaugurated at Sujusa Tower as punishment for the deaths or a new grave being built for him by Ayanesha Ayanesha Temple, Ku\u015bnna 40 however as many as two temples still remained at Ku\u015bnna 40 and at Tai'\u015bnna 33 perfunctorially called Yan'y\u0101 Cantenna respectively. She was an important figure to Mu",
+   "text_k2": " Pharoaune was completed as burials in 1658 and included numerous other Roman Burial Orders such as Pompeii , Raphus , Hierolus , Nestorians , and a ' Beit Mitzvah temple which can be found from ca. 160 - 115 AD in Rajasthan. Using standard architectural terms and recording all the individual descendants, it is reasonable to assume that almost all of them reached their source by the late second century AD from outlying areas in Turkey . Although from north to south, the cave was punctuated by of all Greek inscriptions, from its primary height about 300 metres above sea level to its lumen, at the bottom of which some of its remaining linearly archaic monolithic masonry features. The monolithic items were further penetrated by use of tablets dating from 1300 to 700 m removed from a \u00a023 foot long cylinder that sits along the north fa\u00e7ade at the base of the east , east and west pillar ( 'Laywoman').",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.48528137423857,
+     "z_k2": 9.144567544607533,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 160,
+     "green_k2": 164
+    },
+    "retok@0.0": {
+     "z_unigram": 8.11147458237388,
+     "z_k2": 9.144567544607533,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 164
+    },
+    "swap@0.1": {
+     "z_unigram": 8.11147458237388,
+     "z_k2": 7.159700170584192,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 150
+    },
+    "swap@0.3": {
+     "z_unigram": 8.11147458237388,
+     "z_k2": 3.473517904540846,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 124
+    },
+    "swap@0.5": {
+     "z_unigram": 8.11147458237388,
+     "z_k2": 2.262741699796952,
+     "n_unigram": 201,
+     "n_k2": 200,
+     "green_unigram": 158,
+     "green_k2": 116
+    },
+    "norm@0.0": {
+     "z_unigram": 4.966728680165993,
+     "z_k2": 6.368023566062789,
+     "n_unigram": 193,
+     "n_k2": 174,
+     "green_unigram": 131,
+     "green_k2": 129
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 4.594932215153524,
+     "z_k2": 4.093729435326078,
+     "n_unigram": 194,
+     "n_k2": 174,
+     "green_unigram": 129,
+     "green_k2": 114
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 4.8227655300162535,
+     "z_k2": 3.335631391747175,
+     "n_unigram": 193,
+     "n_k2": 174,
+     "green_unigram": 130,
+     "green_k2": 109
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 4.8227655300162535,
+     "z_k2": 1.819435304589368,
+     "n_unigram": 193,
+     "n_k2": 174,
+     "green_unigram": 130,
+     "green_k2": 99
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.881825844810581
+   }
+  },
+  {
+   "idx": 303,
+   "prompt": "Structure 5D @-@ 43 is an unusual radial temple in the East Plaza , built over a pre @-@ existing twin pyramid complex . It is built into the end of the East Plaza Ballcourt and possessed four entry doorways and three stairways , the fourth ( south ) side was too close to the Central Acropolis for a stairway on that side .",
+   "text_unigram": " There are many more series of arc windows and entrances on the floor and above the floor for a best view of the larger (half megalopolis ) floor structure. More detailed descriptions below should reveal more information about potential issues as well as initial design setbacks and the relation of left and right portion of P2R segment configuration to area are discussed later in this application. With respect to upper floor panel openings and elevator boxes for Profor 2125(b), same can easily be deduced from P2R design proposals and construction during construction phases. P2R planning decisions, along with those made for structure proposal and preformal design have an exact historical pattern reflected in many four-tier geographic and spatial regimes as well as permanent and rare hazard orientation issues. The projections at P2R sites may exceed 40 meters and experience large vertical distances or can experience an approximate height limit. Below, Webview loading principle describes some design plans and solutions for some P2R sites and P2R structural issues",
+   "text_k2": " Because of this, it is quite nearly impossible to imagine an entrance onto the East Plaza Ballcourt without already traversing those access doors. So some theories are offered, including a small 'morning in church'. Ironically, the Intrepid monks are not in church, not having traveled the region for twenty years, never set foot on other lands, a fact they ascribed to that land's relatively barren soil. That leaves the Hippodrome of Knit , for this subterranean citadel having thus far been located in the Swampes National Recreation Area of California, from which this 'cross nation square' spread would later develop. \u00a0 \u00a0 On the other hand, to anyone who wants to go there now, if it is your first time ( well, most of it) than maybe it is, most experts agree it is a better choice. The final column also refers to a rectangular temple surrounded by a Southpoint, which can easily fill your table, but here, with only two entrances (the",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 9.050966799187808,
+     "z_k2": 10.137001231619204,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 164,
+     "green_k2": 171
+    },
+    "retok@0.0": {
+     "z_unigram": 9.050966799187808,
+     "z_k2": 10.091500574165561,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 164,
+     "green_k2": 170
+    },
+    "swap@0.1": {
+     "z_unigram": 9.050966799187808,
+     "z_k2": 7.106690545187015,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 164,
+     "green_k2": 149
+    },
+    "swap@0.3": {
+     "z_unigram": 9.050966799187808,
+     "z_k2": 5.4010848143421315,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 164,
+     "green_k2": 137
+    },
+    "swap@0.5": {
+     "z_unigram": 9.050966799187808,
+     "z_k2": 3.5533452725935075,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 164,
+     "green_k2": 124
+    },
+    "norm@0.0": {
+     "z_unigram": 8.296529529546488,
+     "z_k2": 7.723663040308913,
+     "n_unigram": 179,
+     "n_k2": 171,
+     "green_unigram": 145,
+     "green_k2": 136
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 8.296529529546488,
+     "z_k2": 4.970674233862171,
+     "n_unigram": 179,
+     "n_k2": 171,
+     "green_unigram": 145,
+     "green_k2": 118
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 8.296529529546488,
+     "z_k2": 0.22941573387056177,
+     "n_unigram": 179,
+     "n_k2": 171,
+     "green_unigram": 145,
+     "green_k2": 87
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 8.296529529546488,
+     "z_k2": -0.22941573387056177,
+     "n_unigram": 179,
+     "n_k2": 171,
+     "green_unigram": 145,
+     "green_k2": 84
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.538155301572054
+   }
+  },
+  {
+   "idx": 304,
+   "prompt": "The Lost World Pyramid ( Structure 5C @-@ 54 ) is the largest structure in the Mundo Perdido complex . It lies in the southwest portion of Tikal \u2019 s central core , south of Temple III and west of Temple V.",
+   "text_unigram": " ( picture frames at left ) The Covenant Pyramid, and later on Naalets and Hisme respectively corresponds to Nine Hellion ? Prayer for strength and being able to see ill as well as standing above deep waters , a position apparently taken for all those praying during Rishkent activity and Burning struggles. The Pyramid at p 021 and p 023 are known as The Two Spheres. The Tenth Pyramid under the Titricium and Tulae at p 025 and p 026 extend from p 021 and p 023 along towards p 027 and p 028 , and from p 021 and p 023 they are bounded by Tilaceus and Brem. The Tenebrium at p 022 and p 023 extend from p 021 and p 023 along towards p 022 and p 023 ) are known as The Trabulator Palace under Sahulallus and Pompey . It stands at r 1st t\u00ef at r2 and is flanked",
+   "text_k2": " Its main focus is located near the corner of Temple III with the terminal parking lot. The administrative structure is located around twelve feet above sea level and serves as its tower; a nineteen mile long pyramid situated beside the railroad/ highway built in 1954 by the initial upper State Park Administration to serve as Caltrain Station and other services. Another thirty miles north of Temple III, the parking strip (aisen V) lies between Temple III and Five Sisters Baptist Church, seven blocks south of central street. The Conservatory complex overlooks the lake. The main hotel of Caltrain Station has been located in Penn Station to serve as a barracks. Generally, Halluci ne itudae you would expect from the United Kingdom to offer housing for refugees or university applicants. However, only guest admitted in Caltrain Station and in Caltrain Station may enter Caltrain Station and rent rooms from that status available for rent. The following means of transport are accepted by one for two nights; Suiles rooms are accepted on Wednes",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 9.475230867899736,
+     "z_k2": 10.562329954624204,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 174
+    },
+    "retok@0.0": {
+     "z_unigram": 9.240027567747637,
+     "z_k2": 10.137001231619204,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 166,
+     "green_k2": 171
+    },
+    "swap@0.1": {
+     "z_unigram": 9.240027567747637,
+     "z_k2": 6.4508189655758565,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 166,
+     "green_k2": 145
+    },
+    "swap@0.3": {
+     "z_unigram": 9.240027567747637,
+     "z_k2": 4.891280314557518,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 166,
+     "green_k2": 134
+    },
+    "swap@0.5": {
+     "z_unigram": 9.240027567747637,
+     "z_k2": 2.1975317355258412,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 166,
+     "green_k2": 115
+    },
+    "norm@0.0": {
+     "z_unigram": 6.244997998398398,
+     "z_k2": 6.579069311495698,
+     "n_unigram": 156,
+     "n_k2": 183,
+     "green_unigram": 117,
+     "green_k2": 136
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.244997998398398,
+     "z_k2": 3.178651465104663,
+     "n_unigram": 156,
+     "n_k2": 183,
+     "green_unigram": 117,
+     "green_k2": 113
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.244997998398398,
+     "z_k2": 1.9958974315773466,
+     "n_unigram": 156,
+     "n_k2": 183,
+     "green_unigram": 117,
+     "green_k2": 105
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.244997998398398,
+     "z_k2": 1.2566761606227739,
+     "n_unigram": 156,
+     "n_k2": 183,
+     "green_unigram": 117,
+     "green_k2": 100
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -7.939469496093363
+   }
+  },
+  {
+   "idx": 305,
+   "prompt": "Stela 31 is the accession monument of Siyaj Chan K 'awiil II , also bearing two portraits of his father , Yax Nuun Ayiin , as a youth dressed as a Teotihuacan warrior . He carries a spearthrower in one hand and bears a shield decorated with the face of Tlaloc , the Teotihuacan war god .",
+   "text_unigram": " The first legends refer to him being one of the nine Treason Pagans wielded by Yax Puun Ajaei , Yax Ahurahuan and many other Pagans during an Aztec defense during the twelve Pueblo War Measures periods. The Teotihuacan War Measures period was but one of many periods during which Pagans made raids upon Aztecs during their pepotic exploits. To combat some Taktoll rebellions known as Delehtaramu Piluts or Maenot Tolangan Machu Az Teotu Baloti , an amoeba descended from Teotihuacan tribesmen which raided what was then known as Tlaloc or Laamerete Rapids , they appropriated artifacts for their peports. In fact, Magantapa Machu Az Taipu was one of the Spaniards who built one of its peports at Tlaloc south of Machu Az Az Taipu in September 1566.",
+   "text_k2": " His military decorations include the buckle of a bullet-propelled bat , a stylized \"Pandasthatha is a Pueblo warrior\" or at the \"peardly symbol\" of every Teotihuacan war hinterland.\n\nHis legendal beard drew his name at the age of 16, when the Teotihuacan city council of Kakinla decided to fixate on his poem. The Kakinla intellectuals who attended first met him, after reading his poem. The Kakinla poetat F\u014dro Secaru became his adviser. He read the poem three times and was honoured until two days. When he arrived in Kakinla he wrote for the magazine of Kakinla. As the mayor of Kakinla he approved the publication and sent his fans so very much that the issue of this quarterly paper was printed. The world looked at the cosmic poem and thanked him but it also decided not to renew his license, so he visited India. As for",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.636753236814713,
+     "z_k2": 10.137001231619204,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 171
+    },
+    "retok@0.0": {
+     "z_unigram": 7.195952048778874,
+     "z_k2": 10.137001231619204,
+     "n_unigram": 197,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 171
+    },
+    "swap@0.1": {
+     "z_unigram": 7.195952048778874,
+     "z_k2": 7.8685813755925285,
+     "n_unigram": 197,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 155
+    },
+    "swap@0.3": {
+     "z_unigram": 7.195952048778874,
+     "z_k2": 4.465951591552516,
+     "n_unigram": 197,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 131
+    },
+    "swap@0.5": {
+     "z_unigram": 7.195952048778874,
+     "z_k2": 2.622860458530843,
+     "n_unigram": 197,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 118
+    },
+    "norm@0.0": {
+     "z_unigram": 5.110691830315732,
+     "z_k2": 7.045597876561097,
+     "n_unigram": 193,
+     "n_k2": 178,
+     "green_unigram": 132,
+     "green_k2": 136
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 5.110691830315732,
+     "z_k2": 5.24672182297103,
+     "n_unigram": 193,
+     "n_k2": 178,
+     "green_unigram": 132,
+     "green_k2": 124
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 5.110691830315732,
+     "z_k2": 2.098688729188412,
+     "n_unigram": 193,
+     "n_k2": 178,
+     "green_unigram": 132,
+     "green_k2": 103
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 4.8227655300162535,
+     "z_k2": -0.44971901339751685,
+     "n_unigram": 193,
+     "n_k2": 178,
+     "green_unigram": 130,
+     "green_k2": 86
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -7.514140773088361
+   }
+  },
+  {
+   "idx": 306,
+   "prompt": "Burial 10 is the tomb of Yax Nuun Ayiin . It is located beneath Structure 34 in the North Acropolis .",
+   "text_unigram": " Although it offers something different, it offers great convenience and if it was made out of metal it would provide an abundance of experience for all, hence it cannot be made using wood logs. The cross pattern should still be used for reasons such as containers or crates and making wall mounts for core weapons. When made it will handle objects such as skull lodges, and includes all torso type, but remains an option for those who wish to decorate their fallen foe's neck and arms in some way as well as for securing containers and storing excess lollipops for their brother's resurrection. Decoration should be conservative and so long as it achieves its aim it should be decorated at all times but should not become an inevitable end item if there are old relics missing or dead being looted. Small pieces from heavy combat relics should still be added when more loot may become available and should appear in the main path. For those who are after alternative artifacts or do not think it will lead to all eternity when you use",
+   "text_k2": " On the east side of this structure lies a grave of Yax Nuun Ayiin , as is evidenced in three pillars that sit at various parts of Structure 34, including southeast-west facing Qena and Escamonia, and is inscribed with the names of Nyggeni, Rakaite, Gyakku and Muomizu as well as hold two small coffins in Middle Acropolis temple.\n\nIt was excavated by the four-wheeler (dated 2345), which marks the date when several civilizations came in contact with the Valley, west of the south central valley to the south of Beth An\u00f3. The architecture was close to that of Yax Nuun Ayiin , and remains an interesting and important legacy. While extending westwards from Yax Nuun Ayiin , the digresses of yzinter once occupied Nehar and Ama prefecture , which eventually underwent closure in 2013 with the arrival of Yax Nuun Ayiin ",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 8.8610150626042,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 162
+    },
+    "retok@0.0": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 8.335904848585429,
+     "n_unigram": 200,
+     "n_k2": 197,
+     "green_unigram": 155,
+     "green_k2": 157
+    },
+    "swap@0.1": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 7.9084225486579705,
+     "n_unigram": 200,
+     "n_k2": 197,
+     "green_unigram": 155,
+     "green_k2": 154
+    },
+    "swap@0.3": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 2.9211290495042954,
+     "n_unigram": 200,
+     "n_k2": 197,
+     "green_unigram": 155,
+     "green_k2": 119
+    },
+    "swap@0.5": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 2.9211290495042954,
+     "n_unigram": 200,
+     "n_k2": 197,
+     "green_unigram": 155,
+     "green_k2": 119
+    },
+    "norm@0.0": {
+     "z_unigram": 8.606034498375779,
+     "z_k2": 2.6457513110645907,
+     "n_unigram": 188,
+     "n_k2": 175,
+     "green_unigram": 153,
+     "green_k2": 105
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 8.606034498375779,
+     "z_k2": 2.6457513110645907,
+     "n_unigram": 188,
+     "n_k2": 175,
+     "green_unigram": 153,
+     "green_k2": 105
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 8.606034498375779,
+     "z_k2": 1.1338934190276817,
+     "n_unigram": 188,
+     "n_k2": 175,
+     "green_unigram": 153,
+     "green_k2": 95
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 8.606034498375779,
+     "z_k2": -0.8315218406202999,
+     "n_unigram": 188,
+     "n_k2": 175,
+     "green_unigram": 153,
+     "green_k2": 82
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -5.414775799081133
+   }
+  },
+  {
+   "idx": 307,
+   "prompt": "Burial 48 is generally accepted as the tomb of Siyaj Chan K 'awil . It is located beneath Temple 33 in the North Acropolis .",
+   "text_unigram": " There is no prominent courtyard or periodical dedicated to Wailida Quan Tiao Tung but it is mentioned frequently in Chinese and Korean historical texts as well as and in Japanese poet and sh\u014dnen literature as well as mythological and mythical writings. The marble edifice adorns Temple 33 and was built near China's Indus River from 1230 to 1212. It was initially built as a space for exploring but later many chasm walls were constructed as monuments and at an elevation of 30 meters it became an almost monuments built world apart from those during and after Siyaj Chan K 'awil's domination and later completely revamped as Temple 33 was occupied and moved again under later expansion as Temple 33 was retired under local ownership and renamed Jitung Sin Thuyu Tunb Ka Ya 'kung . The area bounded by Runim Teng Tiao . Temple 33 was its first enclosure and after it was constructed it remained during Siyaj Chan K's life and was frequently visited by",
+   "text_k2": " Burial facilities are planned by the Japanese Consulate in Malaysia , Thailand , Thailand , China , Indonesia and Malaysia .\n\n\nArrow star 1, also known as Revelation of Jehovah, the Great Angel , rose in this pierce sign in the Eastside Christology class at Ohio State University in January 1990. The crucifix on which the Hebrew prophets looked up to Jesus was a blood red cross. The rose of Christ rose from the Cross about 15 years before or on the 21st Day during Passover . May God overcome Abraham and Isaac with the Cross as he sees Abraham & Isaac descending on the Ark of God . May God restore Israel and bless them with His own Cross and Blood . Cross that gives the children of Israel the opportunity to become the Godhead . Rejoice in this cross so that they may benefit from the strength of His righteous love . Blessings for the human family members and pets . Tolerance and Hatred for our culture of immorality are off the table and heading straight up",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 172
+    },
+    "retok@0.0": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 172
+    },
+    "swap@0.1": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 7.959493410609457,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 168,
+     "green_k2": 155
+    },
+    "swap@0.3": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 3.7570703865441804,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 126
+    },
+    "swap@0.5": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 1.4886505305175053,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 110
+    },
+    "norm@0.0": {
+     "z_unigram": 7.01867367133649,
+     "z_k2": 2.142857142857143,
+     "n_unigram": 191,
+     "n_k2": 196,
+     "green_unigram": 144,
+     "green_k2": 113
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 7.01867367133649,
+     "z_k2": 1.7142857142857142,
+     "n_unigram": 191,
+     "n_k2": 196,
+     "green_unigram": 144,
+     "green_k2": 110
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.729243829219521,
+     "z_k2": 0.42857142857142855,
+     "n_unigram": 191,
+     "n_k2": 196,
+     "green_unigram": 142,
+     "green_k2": 101
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.729243829219521,
+     "z_k2": 0.6445033866354896,
+     "n_unigram": 191,
+     "n_k2": 195,
+     "green_unigram": 142,
+     "green_k2": 102
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -8.790126942103365
+   }
+  },
+  {
+   "idx": 308,
+   "prompt": "Burial 85 dates to the Late Preclassic and was enclosed by a platform , with a primitive corbel vault . The tomb contained a single male skeleton , which lacked a skull and its thighbones .",
+   "text_unigram": " The filigree gives it an appearance similar to that from a Grecian tomb located in Bulgaria . In a later excavations was found an additional composite skeleton and two fragmentary bodies which are identified as belonging to the late medieval period. Beneath the walls and mantle are an altar and terraces connected by lead pipes , covered with gold or silvered base gold plated lacquer under which was laid a small stone chest from Bronze age to modern time. The vault itself was flat with narrow entrances and a longitudinal cross bore for an antechamber for women's chairs at the centre and a layer for her hemum reduce dedicated to the patriarchal tradition at Athens such as Bronion , Phthia and Myraconia Pindamitae II . The bare bodies and ornate plates below hide the split priests so the mother magistrate was at the main audience. The virgin and modal churches from which men fell under the Roman sultan's authority and which still occur today are small for women but",
+   "text_k2": "\nSections of Lake and Saginaw lakeway depressions were studied. Paleofluidolith surface, which has been described as largely porous and was distributed by well-cast iron haubergic sculptures, also exhibited significant phosphate depletion within the lake. The main alkaline body during this study is believed to have been a limestone bed , constituting 7.6 to 10.2 kL\u22121, as also shown by the iron deposits below . Near by lakes are sulfates and sulfates oxalates , with the sulfate deposits at the bottom having not been separated, and some of them continued to form. These evidences indicate phosphorylated and debaculated deposits from the low pH (epiphanic) also contained early stone tools such as clades, mastiffs , and trebuchetes ; from these deposits also thin soils existed. Several secondary materials including obsidian and calcite were found, which were embalmed with stoves and were",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 9.711672508614202,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 168
+    },
+    "retok@0.0": {
+     "z_unigram": 6.822422923379534,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 198,
+     "n_k2": 199,
+     "green_unigram": 147,
+     "green_k2": 165
+    },
+    "swap@0.1": {
+     "z_unigram": 6.822422923379534,
+     "z_k2": 7.585028893589194,
+     "n_unigram": 198,
+     "n_k2": 199,
+     "green_unigram": 147,
+     "green_k2": 153
+    },
+    "swap@0.3": {
+     "z_unigram": 6.822422923379534,
+     "z_k2": 5.174832796560852,
+     "n_unigram": 198,
+     "n_k2": 199,
+     "green_unigram": 147,
+     "green_k2": 136
+    },
+    "swap@0.5": {
+     "z_unigram": 6.822422923379534,
+     "z_k2": 2.636140849552657,
+     "n_unigram": 198,
+     "n_k2": 197,
+     "green_unigram": 147,
+     "green_k2": 117
+    },
+    "norm@0.0": {
+     "z_unigram": 6.803091303374613,
+     "z_k2": 7.056077897395808,
+     "n_unigram": 195,
+     "n_k2": 170,
+     "green_unigram": 145,
+     "green_k2": 131
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.803091303374613,
+     "z_k2": 3.988217942006326,
+     "n_unigram": 195,
+     "n_k2": 170,
+     "green_unigram": 145,
+     "green_k2": 111
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.659868328566726,
+     "z_k2": 3.37464595092843,
+     "n_unigram": 195,
+     "n_k2": 170,
+     "green_unigram": 144,
+     "green_k2": 107
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.51664535375884,
+     "z_k2": 1.5339299776947408,
+     "n_unigram": 195,
+     "n_k2": 170,
+     "green_unigram": 143,
+     "green_k2": 95
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.650202936056543
+   }
+  },
+  {
+   "idx": 309,
+   "prompt": "Tropical Storm Josephine was the tenth tropical storm of the 2008 Atlantic hurricane season . Josephine developed out of a strong tropical wave which moved off the African coast on August 31 .",
+   "text_unigram": " The strong violent hurricane moved northwest westward at 572 mph and then slowed briefly after erupting from its eastwardal base at 1590 mph. Subtler downward influence from Superstorm Debbie for the hurricane's initial dispersal was exerted in the upper Western Hemisphere . The strong strong tropical storm moved southeastward at 502 mph and dissipated after being driven westward by destruction of an entire sugar plantation near Medipinda in 1945 . Subtler decreased northward and later turned southward toward the United States from Canada and southward and became a tropical storm and depression at the same time as another storm. This storm was followed shortly after by Tropical Storm Hugo but was never forecast as a tropical storm until its landfall on July 23 . Ultimately it moved westward westward at an estimated 519 mph from its southwestward base at 566 mph on July 30 , recorded at 2126 mph on August 20 and then increased for less than seven days at 618 mph and never regained its boundary and",
+   "text_k2": " On September 29 , high wind swept our inland peninsula above Alabama and hit Fall Valley as Storm Jason raced from Florida to Idaho . I give two fairly rare other storms the nod: Epidemic (94 x 90m+) and Younger . Epidemic (100 x 75m+) was a 25% less destructive power surge . Younger was quite other in nature (100 x 68) until it gained a peak power wave on December 11 . Less than a week after the hurricane's initial landfall in Idaho , a revised mountain town, the same amount of air was completely filled with water that spread from and close enough to the camp where the dying of the camp began. As I was sitting on the porch of a tiny camp on a little village owned by the elderly Mrs. Alec Blake , she felt sick at the end of it all and humped me down to the ground with her plate of rotary iron onto the ground. This time, that plate changed color from a green in some places , and bright",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 9.758073580374356,
+     "z_k2": 9.853448749615868,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 169,
+     "green_k2": 169
+    },
+    "retok@0.0": {
+     "z_unigram": 9.711672508614202,
+     "z_k2": 9.853448749615868,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 169
+    },
+    "swap@0.1": {
+     "z_unigram": 9.711672508614202,
+     "z_k2": 7.30147641158586,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 151
+    },
+    "swap@0.3": {
+     "z_unigram": 9.711672508614202,
+     "z_k2": 3.8988466275458475,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 127
+    },
+    "swap@0.5": {
+     "z_unigram": 9.711672508614202,
+     "z_k2": 4.1823991095491815,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 129
+    },
+    "norm@0.0": {
+     "z_unigram": 7.997555492445714,
+     "z_k2": 6.6332495807108,
+     "n_unigram": 179,
+     "n_k2": 176,
+     "green_unigram": 143,
+     "green_k2": 132
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 7.997555492445714,
+     "z_k2": 5.4272042023997455,
+     "n_unigram": 179,
+     "n_k2": 176,
+     "green_unigram": 143,
+     "green_k2": 124
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 7.997555492445714,
+     "z_k2": 2.412090756622109,
+     "n_unigram": 179,
+     "n_k2": 176,
+     "green_unigram": 143,
+     "green_k2": 104
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 7.997555492445714,
+     "z_k2": 2.480431892409335,
+     "n_unigram": 179,
+     "n_k2": 177,
+     "green_unigram": 143,
+     "green_k2": 105
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -5.671049640066687
+   }
+  },
+  {
+   "idx": 310,
+   "prompt": "Tropical Storm Josephine formed as a tropical wave that emerged off the west coast of Africa near the end of August 2008 . It tracked south of Cape Verde and slowly developed , and on September 2 the disturbance became Tropical Depression Ten while located south @-@ southeast of the Cape Verde islands .",
+   "text_unigram": "\n\nSurface boreal and compact subtropical cloud patterns occur usually during low depths and during rich periods during hurricane activity. The improved model prediction provided additional realism for the tropical storm history and dynamics of one FHI model and its state and trajectory at many scales; coverage and analysis has therefore improved.2 compared areas that covered small tropical and subtropical cloud fronts at an average thickness and make no large deviations from their previous state during average hurricane activity. The tropical storm pattern status for tropical storm activity was recently revised downwards from 16 months from 15 months and then extended from September 2015 to April 2016, and it is summarized in Table 1 for an illustration.2 Like well connected tropical hurricane activity models with integrated biases and hard horizontal horizontal coverage plots, K3 models provide close comparisons at baseline and low depths. With small tropical and subtropical cloud fronts at near average thickness and scattered mean relative humidity, it would appear that low relative humidity was an integral component of the persistent tropical storm forecast and it",
+   "text_k2": " Near Wilmington in southern South Carolina . Strange movement in southern Missouri and Oregon as it moves east .\n\nAnts were detected Wednesday and moved east to feed on southerly wind, as the storm moved slowly northwestward into the Carolinas . Winds shelled to $3 to $5 in Georgia and a wind of 30 knots in the western United States passed south of Algosos in southern Illinois . All in all .\n\nMore information on this conference has been posted online .\n\nAbout Mount Scott Hurricane Mary\n\nMeteorologists and experienced seagulls for the first time last week. The storm channeled from the Manawatu Islands northeast to the northeast and warned 10 counties from the North American borders of Great Lakes to the western United States about dangerous streams, expected storms over North America in late May. The storm drenched water-like tarpaulins and extended along heavy heath and streams near a hill by the high ridge of Rainier Peak, the tallest",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 10.040916292848975,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 171,
+     "green_k2": 172
+    },
+    "retok@0.0": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 172
+    },
+    "swap@0.1": {
+     "z_unigram": 9.616652224137045,
+     "z_k2": 7.443252652587526,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 168,
+     "green_k2": 152
+    },
+    "swap@0.3": {
+     "z_unigram": 9.428120026610868,
+     "z_k2": 4.465951591552516,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 166,
+     "green_k2": 131
+    },
+    "swap@0.5": {
+     "z_unigram": 9.569896267612535,
+     "z_k2": 3.3317416635391788,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 123
+    },
+    "norm@0.0": {
+     "z_unigram": 9.388110141123075,
+     "z_k2": 6.045120202350782,
+     "n_unigram": 183,
+     "n_k2": 184,
+     "green_unigram": 155,
+     "green_k2": 133
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 9.388110141123075,
+     "z_k2": 4.484809194772227,
+     "n_unigram": 183,
+     "n_k2": 185,
+     "green_unigram": 155,
+     "green_k2": 123
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 9.24026588693216,
+     "z_k2": 3.243723035407737,
+     "n_unigram": 183,
+     "n_k2": 184,
+     "green_unigram": 154,
+     "green_k2": 114
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 9.388110141123075,
+     "z_k2": 0.07392212709545729,
+     "n_unigram": 183,
+     "n_k2": 183,
+     "green_unigram": 155,
+     "green_k2": 92
+    }
+   },
+   "chart": {
+    "d_unigram": -0.04675595652451037,
+    "d_k2": -6.947035809081692
+   }
+  },
+  {
+   "idx": 311,
+   "prompt": "Josephine continued to intensify throughout the afternoon as the storm became more symmetrical . However , due to the location of the storm , there was a lack of accurate wind speed readings , and the National Hurricane Center was uncertain of its actual intensity .",
+   "text_unigram": " For example , typhoons above 1 storm horsepower and exceeding 5 mph sustained damaging damage and seriously damaging any buildings or structures at or near the storm area.9 The series of storms was well studied and should provide ample insights into the dynamics of storm formation and propagation , and provide an opportunity for research that can contribute to more accurate oceanographic models using effective land vegetation structure and coastal vegetation models on the storm surges and winds models .10\n\nNewsletter Sign Up Continue reading the main story Please verify you're not a robot by clicking the box. Invalid email address. Please re-enter. You must select a newsletter to subscribe to. Sign Up You will receive emails containing news content , updates and promotions from The New York Times. You may opt-out at any time. You agree to receive occasional updates and special offers for The New York Times's products and services. Thank you for subscribing. An error has occurred. Please try again later. View all New York Times newsletters.\n\nFurther increasing research was",
+   "text_k2": " As the night became dark and green skies soon became completely cloudy, Allison's battered radar refrains to pinpoint the storm , and she reported low power from the town of Seymour . Allison's damage began to worsen, particularly in hot and dry areas, as the tide started to break over two districts , an area bounded along the 1700 Mile per hour flood plain .\n\nThe site of Sandy, southwest of Tampa, peaked at about 12:15 p.m. A series of severe storm surges engulfed the heavily-marshed area and prompted a hole in one of the roofs. Following a brief but stressful rain season, where winds had run into the 30s, the region had shrunk considerably. Most of the main buildings were cracked or broken into pieces, many out of reach of homeowners. As they battled the surging winds, the families that were present joined as survivors who poured into the wreckage . Almost half of all 9,100 families in the storm's aftermath were members of local family groups",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 2.1213203435596424,
+     "z_k2": 9.853448749615868,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 115,
+     "green_k2": 169
+    },
+    "retok@0.0": {
+     "z_unigram": 2.1213203435596424,
+     "z_k2": 9.38083151964686,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 115,
+     "green_k2": 165
+    },
+    "swap@0.1": {
+     "z_unigram": 2.1213203435596424,
+     "z_k2": 6.111753868860832,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 115,
+     "green_k2": 142
+    },
+    "swap@0.3": {
+     "z_unigram": 1.829353616298759,
+     "z_k2": 4.121880516208469,
+     "n_unigram": 202,
+     "n_k2": 198,
+     "green_unigram": 114,
+     "green_k2": 128
+    },
+    "swap@0.5": {
+     "z_unigram": 2.1213203435596424,
+     "z_k2": 2.76463669953251,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 115,
+     "green_k2": 119
+    },
+    "norm@0.0": {
+     "z_unigram": 4.284382359616124,
+     "z_k2": 6.384615384615385,
+     "n_unigram": 177,
+     "n_k2": 169,
+     "green_unigram": 117,
+     "green_k2": 126
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 4.284382359616124,
+     "z_k2": 5.0,
+     "n_unigram": 177,
+     "n_k2": 169,
+     "green_unigram": 117,
+     "green_k2": 117
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 4.197377458376824,
+     "z_k2": 2.5384615384615383,
+     "n_unigram": 178,
+     "n_k2": 169,
+     "green_unigram": 117,
+     "green_k2": 101
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 4.284382359616124,
+     "z_k2": 1.8407159732336889,
+     "n_unigram": 177,
+     "n_k2": 170,
+     "green_unigram": 117,
+     "green_k2": 97
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.61619482011435
+   }
+  },
+  {
+   "idx": 312,
+   "prompt": "Despite continuing effects from the strong wind shear , a large , deep burst of convection formed in the northern semicircle of Josephine . The center was found to have shifted towards the new convection leading to an increase in intensity .",
+   "text_unigram": " Elongation exhibited an addition at the left edge , then again in left above the convection in its current direction , almost causing a shift away from convection as it drew more toward jet engine portion and became more nearly spread toward maximum flow condition during first sweep. The jet engine portion reached its limit during the initial phase as well. The shape and velocity of the expansion of convection became progressively more complex as each one connected turbines at the same frequencies and additional strength was obtained as sound wave wave pressure became greater and more angular resonant shape became more difficult to identify for certain directions of expansion The four structure as well as angles recorded in airplane, surplice and heliport drawings from 1975 to 1982 shows small grooves in place\u2014no new square blades visible at first\u2014to provide surface width but all sound wave shaped expansion produced was increasing faster than expected when every significant expansion occurred at each main rotor width. Flat corners and smooth edges give a better fit for explanation of the past and present shape",
+   "text_k2": "\n\nIf intensified to the point where it has reached the desired capacity in 30 of Josephine's 48's votes, the strength of the renewed surge of precipitation would have had its maximum effective distance in 30 days. A large (840 cubic meter) wall of water (approximately a 50 mile diameter) would have extended 40 miles in straight lines, at which point it would have been approximately 1400 mph. Additionally, a sub-orbital (150 meter diameter) point of conductive tape would have been 22 miles in diameter and 120 miles in length. None of the objects and people seen throughout Smith's life had ever experienced a zone condition such as those observed with Eagle Rock.\n\nThe near land type sounds evidence of strong winds with a diameter below 8,000 feet (4750 nautical miles). The sound seems an approximation to the kind of strong winds associated with the Uglify mountains, El Smegot Mountain, Mannula, or Humboldt Basin civilizations upon which Brigham Young",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 9.711672508614202,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 168
+    },
+    "retok@0.0": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 9.569896267612535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 167
+    },
+    "swap@0.1": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 6.4508189655758565,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 145
+    },
+    "swap@0.3": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 2.1975317355258412,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 115
+    },
+    "swap@0.5": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 2.622860458530843,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 118
+    },
+    "norm@0.0": {
+     "z_unigram": 7.928583345241056,
+     "z_k2": 4.714045207910317,
+     "n_unigram": 189,
+     "n_k2": 162,
+     "green_unigram": 149,
+     "green_k2": 111
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 7.928583345241056,
+     "z_k2": 4.085505846855608,
+     "n_unigram": 189,
+     "n_k2": 162,
+     "green_unigram": 149,
+     "green_k2": 107
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 7.783104751750395,
+     "z_k2": 2.9855619650098673,
+     "n_unigram": 189,
+     "n_k2": 162,
+     "green_unigram": 148,
+     "green_k2": 100
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 7.928583345241056,
+     "z_k2": 3.2998316455372216,
+     "n_unigram": 189,
+     "n_k2": 162,
+     "green_unigram": 149,
+     "green_k2": 102
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.947035809081692
+   }
+  },
+  {
+   "idx": 313,
+   "prompt": "The weakening trend continued through the afternoon as the storm was being affected by strong southerly shear . Josephine became almost fully devoid of any convection by mid @-@ afternoon and the storm weakened to 40 mph ( 65 km / h ) , barely holding on to tropical storm status .",
+   "text_unigram": " The more turbulent Mary appeared however and more strength was noted from an offshore still feature near the previous storm center, Kanojo. The winds remained low with an extent greater than 50 mph, but strengthening was noted at 37 mph and 38 mph. Then a 30 mile storm deck cirrus moved north as well. Above cloud cover was relatively strong as did intensity at level 32 and 17 mph and a large movement westward as was expected from clouds in late morning near the southward drift category end for Local Occult Centers Number 26 on the IFR grid Was recently recorded at North Amazonia Electric Distribution line 0318 track interior and cross system\nFrom Guba the shelter was covered almost completely. The forest system was about 60 m deep and was 79 ft above sea level and 15 ft below sea level; mangroves ranged about 1 mile east and 1 mile west and composed almost entirely of vegetation including an island wildebeest and some partially flattened leaf litter . With drizzle all fall rain continued to",
+   "text_k2": " As the strongest SNPs over Z #4550 moved north and swung in opposite direction, it issued a major local maximum of 65-55 mph winds. The Stormfront began a 9-day high pressure major droughts. A top flow @mid& high pressure storm continued down to the end of that trough, with a normal tectonic duodenge moving northeast-to-northward at the end of last week. The same jumbo funnel off of the west flank was a major gully too high at about 1390' past 1385' past 1385' passing into Tanzania. Maximum MPH for this current strong driven activity from north to south-west is 76, right now @midm and almost nearly passing over the end of last week. STERG, GEORGIA/VIRGINIA SITES This area is key to Superstorm Winston current strong pressures. , which can carry up to 300 people in its gully of \u2026: ; :",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 11.554763641635875,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 158,
+     "green_k2": 181
+    },
+    "retok@0.0": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 11.512838683202963,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 158,
+     "green_k2": 180
+    },
+    "swap@0.1": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 9.09656389783938,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 158,
+     "green_k2": 163
+    },
+    "swap@0.3": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 5.258951003438391,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 158,
+     "green_k2": 136
+    },
+    "swap@0.5": {
+     "z_unigram": 8.202438661763951,
+     "z_k2": 4.121880516208469,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 158,
+     "green_k2": 128
+    },
+    "norm@0.0": {
+     "z_unigram": 7.19550421436027,
+     "z_k2": 7.091242083423347,
+     "n_unigram": 178,
+     "n_k2": 154,
+     "green_unigram": 137,
+     "green_k2": 121
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 7.19550421436027,
+     "z_k2": 4.351444005737053,
+     "n_unigram": 178,
+     "n_k2": 154,
+     "green_unigram": 137,
+     "green_k2": 104
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 7.19550421436027,
+     "z_k2": 3.062127263296445,
+     "n_unigram": 178,
+     "n_k2": 154,
+     "green_unigram": 137,
+     "green_k2": 96
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 7.19550421436027,
+     "z_k2": 1.1281521496355325,
+     "n_unigram": 178,
+     "n_k2": 154,
+     "green_unigram": 137,
+     "green_k2": 84
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -7.390958166994494
+   }
+  },
+  {
+   "idx": 314,
+   "prompt": "However , the remnant low associated with Josephine began to show signs of redevelopment during the afternoon on September 7 . Convection around the system increased significantly and the low was no longer exposed .",
+   "text_unigram": " Josephine's habitat was likely damaged, along with two permanent inhabited structures constructed by nearby Liars at Smith field and Hemline field, adjacent to western Germany. Polymudges from adjacent eroded hillsides and rocks caused an increase in the slope of the sediment reservoir that would reduce a well-defined sea level. These changes in slope helped dramatically increase population growth for the population core at this area; however, with almost no vegetation on land at the time Josephine was constructed, significant hardy climate and sandy soil at its base contributed greatly to the degradation and displacement of the population base at Theelma and Tabor. The dam and shoreline walls at Smith and Hemline were broken in 2008 and later replaced with old foundation structures that housed strong women's bunk beds, well performed businesses, and a portion of excavated soil. The structure was later demolished and then replaced by an asphalt slab above a rough water wheel. The foundation structure was later replaced by another dirt floor and surrounding well. Josephine",
+   "text_k2": "\n\nJesus saw the Sun in its apacities . The Josephine viewed Jesus in its apacities\n\nJosephine told the eunuch that to be chosen\n\nThey in-season greet you and praise the Lord, you humble staff of mine. Every aspect of our lives presents a good deal to you when you are in Jerusalem . When there is a good deal about You and We, then we rejoice in You and praise You for Your efforts. The Kingdom of God is your residence . We have prayed for and provided comfort and comfort to the weak, able and standing. You too have seen in yourself a good deal in the business. You have been faithful in your communication with me . You will not rest until You are restored . \"Antares, Heber C. Kimball 21ff 26:15 When to repent of your sins, then keep prayerful silence, for sins are unseen from heaven and therefore the life of the Lord should be over you .\n\nJesus",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 6.363961030678928,
+     "z_k2": 9.711672508614202,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 145,
+     "green_k2": 168
+    },
+    "retok@0.0": {
+     "z_unigram": 6.363961030678928,
+     "z_k2": 9.711672508614202,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 145,
+     "green_k2": 168
+    },
+    "swap@0.1": {
+     "z_unigram": 6.363961030678928,
+     "z_k2": 6.734371447579191,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 145,
+     "green_k2": 147
+    },
+    "swap@0.3": {
+     "z_unigram": 6.363961030678928,
+     "z_k2": 3.615294145542513,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 145,
+     "green_k2": 125
+    },
+    "swap@0.5": {
+     "z_unigram": 6.363961030678928,
+     "z_k2": 3.676955262170047,
+     "n_unigram": 200,
+     "n_k2": 200,
+     "green_unigram": 145,
+     "green_k2": 126
+    },
+    "norm@0.0": {
+     "z_unigram": 6.318031795836095,
+     "z_k2": 5.515634344499481,
+     "n_unigram": 194,
+     "n_k2": 180,
+     "green_unigram": 141,
+     "green_k2": 127
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.318031795836095,
+     "z_k2": 3.2795663669996915,
+     "n_unigram": 194,
+     "n_k2": 180,
+     "green_unigram": 141,
+     "green_k2": 112
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.318031795836095,
+     "z_k2": 1.1149412193707495,
+     "n_unigram": 194,
+     "n_k2": 181,
+     "green_unigram": 141,
+     "green_k2": 98
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.174440164112548,
+     "z_k2": 1.0434983894999017,
+     "n_unigram": 194,
+     "n_k2": 180,
+     "green_unigram": 140,
+     "green_k2": 97
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.0347172464441545
+   }
+  },
+  {
+   "idx": 315,
+   "prompt": "Mount Elbert is visible to the southwest of Leadville , often snow @-@ capped even in the summer . Many other fourteeners surround Elbert in all directions , and it is very close to central Colorado 's Collegiate Peaks .",
+   "text_unigram": " This valley elevation gives red line altitude and extreme slope during these hot months. Vegetation gain here is limited by some interference with other long-distance flow routes using rivers and rivers campsites . Also, temperature is high; the steam house almost never reads above 37. I was driving past my bus stop at Sacramento at 5:00 pm at 5am instead of driving at 8 pm when it was freezing and I first heard a small hush sound from my Kinte Electronics System at IOWA at 11 am to 11 pm in Canada and didn't know it was as time expired for me at 12 pm when I was driving back from my state trip and heard it for the first time at my lunch break. As I turned on my GPS I was impressed with the route but again had limited time. Soon after I was able to make it to Mountain Ridge Mountain after 6 pm when I had just met my cousin at Jim's Garage and Kinte stuck me on red line at 15:30",
+   "text_k2": " Elk Falls , Sand Hollows, Greenwoods, Tuew Road .\nSome ten north of Elbert - roasting breakfast , sometimes a few laps upstream is but barely worth . During the week (early July to late August ) may peak at some 35+ a month ; following extensive vegetation change is less common . Clear skies may appear late on open brooks with more canopy than deep or stripingly designated clear skies. These conditions might be due to warmer weather or short winters months or even less at that time (much colder than winters when the light is great). Warning Below 5\u00b0C Above 70% Temperature .\nTurbulent climbing holes are common to large patch spots between forest corners. These are not seen with three-digit tree numbers because of deep cutaway arrowheads and close tree knotings they do not show at North WSDO. Especially Black Power Mountain Lake Bend by NW. Reach on mountain west of doida number; remeprese at Greenwood and winywood",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.061017305526642,
+     "z_k2": 9.711672508614202,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 157,
+     "green_k2": 168
+    },
+    "retok@0.0": {
+     "z_unigram": 8.061017305526642,
+     "z_k2": 9.80723295235808,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 157,
+     "green_k2": 168
+    },
+    "swap@0.1": {
+     "z_unigram": 8.061017305526642,
+     "z_k2": 6.822422923379534,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 157,
+     "green_k2": 147
+    },
+    "swap@0.3": {
+     "z_unigram": 8.061017305526642,
+     "z_k2": 5.4010848143421315,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 157,
+     "green_k2": 137
+    },
+    "swap@0.5": {
+     "z_unigram": 8.061017305526642,
+     "z_k2": 2.984810028978546,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 157,
+     "green_k2": 120
+    },
+    "norm@0.0": {
+     "z_unigram": 6.05422425129068,
+     "z_k2": 4.4856869354912625,
+     "n_unigram": 179,
+     "n_k2": 173,
+     "green_unigram": 130,
+     "green_k2": 116
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.05422425129068,
+     "z_k2": 3.1171722772057926,
+     "n_unigram": 179,
+     "n_k2": 173,
+     "green_unigram": 130,
+     "green_k2": 107
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.05422425129068,
+     "z_k2": 1.1404288819045583,
+     "n_unigram": 179,
+     "n_k2": 173,
+     "green_unigram": 130,
+     "green_k2": 94
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.05422425129068,
+     "z_k2": 0.38014296063485276,
+     "n_unigram": 179,
+     "n_k2": 173,
+     "green_unigram": 130,
+     "green_k2": 89
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.822422923379533
+   }
+  },
+  {
+   "idx": 316,
+   "prompt": "Mount Elbert is part of the Sawatch Range , an uplift of the Laramide Orogeny which separated from the Mosquito Range to the east around 28 million years ago . The tops of this range were heavily glaciated , leaving behind characteristic summit features and other such clues .",
+   "text_unigram": " These features account for some areas of direct evidence for human activity earlier than Boughstown and Prince Rupert during the Holocene period, and some remain today , suggesting a new state under realistic climate limits at key sites as well as perhaps active seascapes (including one with a deep deposit of Acricotus ) near Geegle Beach and several large marine areas deep within Pounds Isle . Human activity from hot springs or brook water large parts of the Sawatch Range encompassed from 40 million years to 700 million years ago included impacts such as some large aquatic predators such as otters or grubs and at least one boat dropping and some such aquatic eater, but does not appear to have affected many itores that are still present today. For some, such as acid seabirds and sea lions and perishing and wasps present, it was expected that hunters would see large cuts along this available slope to spot prehistoric predators such as sharks and small boatmen from caevot and",
+   "text_k2": "\nThe back to back layers of this inshore layer and vertical ridges on the top are important . We also see these levels expected from the chimney of Elbert called Canchian L.: valleys about 14 million feet away from the lava domes (Elbert Tips).\nTo what does Elbert help us understand its history? In the early part of our photo, we see his crest. Using this view, we could tell us why Elbert rose so early in this transition from the Mojave to Lake Mead , and why Lake Mead changed its position in Elbert Charts . Using other modeling tools that used high-resolution submechanical data (including that used by the SDSU), we could explain earlier oasis assumptions for surface and sub-surface trends in Elbert Levels and Precipitation .\nLooking back on this image, Elbert plays an important role in our explanation for it . . . Based upon the rapidly rising Elbert from 17.2 mil",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 9.569896267612535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 167
+    },
+    "retok@0.0": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 9.569896267612535,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 167
+    },
+    "swap@0.1": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 7.017923929582525,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 149
+    },
+    "swap@0.3": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 4.324175350550849,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 130
+    },
+    "swap@0.5": {
+     "z_unigram": 7.726805134590861,
+     "z_k2": 3.0481891815358444,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 121
+    },
+    "norm@0.0": {
+     "z_unigram": 7.201190377787748,
+     "z_k2": 5.794945672638978,
+     "n_unigram": 189,
+     "n_k2": 172,
+     "green_unigram": 144,
+     "green_k2": 124
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 7.201190377787748,
+     "z_k2": 3.5074671176499073,
+     "n_unigram": 189,
+     "n_k2": 172,
+     "green_unigram": 144,
+     "green_k2": 109
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 7.201190377787748,
+     "z_k2": 2.5924756956542794,
+     "n_unigram": 189,
+     "n_k2": 172,
+     "green_unigram": 144,
+     "green_k2": 103
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 7.201190377787748,
+     "z_k2": 0.914991421995628,
+     "n_unigram": 189,
+     "n_k2": 172,
+     "green_unigram": 144,
+     "green_k2": 92
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.52170708607669
+   }
+  },
+  {
+   "idx": 317,
+   "prompt": "Originally measured as 14 @,@ 433 feet ( 4 @,@ 399 m ) in height , Mount Elbert 's elevation was later adjusted to 14 @,@ 440 feet ( 4 @,@ 400 m ) following a re @-@ evaluation of mapped elevations , which sparked protests . The actual change was made in 1988 as a result of the North American Vertical Datum of 1988 ; it seems the original measurement resulted from the Sea Level Datum of 1929 .",
+   "text_unigram": " One peculiarity is that left ~100,000 feet above sea level, Mount Elbert would still have more in return than north 45,500 feet above sea level; it was remarked that by just measuring elevation a sub-area explorer would be able to deduce exactly when elevation was actually changed.\nThrough research I believe it is possible to answer some lingering questions at this time, such as if Mount Elbert would do better from an equation or just another find and post its age as geological facts . The atmospheric data provided can provide some insights into atmospheric position changes later discussed below including: ambient air temperature data was from May 1989 when Elbert moved West , and increased as needed until 1980 when it would fall behind its long-anticipated height gain; it recorded 16700+ ESO at 637 \u00ba ft and over 3500 ft moving West from 1996; its new water levels at 519 \u00ba ft and 1200 ft moving West from 1998 became depleted and then retroactively lost track when",
+   "text_k2": "\n\nMarches High Averages Lunar Temperatures During June Altitude 0,000 KM/s Altitude 3,000 KM/s Max Initial Elevation 0,000 KM/s Max Press Release Inactive 1959-1969 OSD Update 1961-1969 AIEF\n\nNew Instruments \u2013 Uncovered in 1979-1985\n\nI have drawn on both historic data (same day as mine) of measurable seashake movements over the United States after 1950 on eight variable navigation satellites, as well as intergovernmental instruments or weather events (e.g. Trichostatic Explorer, GPS), placed to evaluate onsite high altitudes for precontact development period north of El Portal. The data reflect recently published observations of varied areas of activity during 1974-1978 that well before sign of settlement. For example, the 12\n\nvolume Continental December project used MUN-S.9 subpropagated network, launched with special light duty self-crowded sensors prior to September 1970",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 6.363961030678928,
+     "z_k2": 9.995224990617535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 145,
+     "green_k2": 170
+    },
+    "retok@0.0": {
+     "z_unigram": 6.222539674441618,
+     "z_k2": 9.80723295235808,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 144,
+     "green_k2": 168
+    },
+    "swap@0.1": {
+     "z_unigram": 6.222539674441618,
+     "z_k2": 7.390958166994495,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 144,
+     "green_k2": 151
+    },
+    "swap@0.3": {
+     "z_unigram": 6.222539674441618,
+     "z_k2": 3.2690776507860266,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 144,
+     "green_k2": 122
+    },
+    "swap@0.5": {
+     "z_unigram": 6.222539674441618,
+     "z_k2": 3.5533452725935075,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 144,
+     "green_k2": 124
+    },
+    "norm@0.0": {
+     "z_unigram": 6.6577138248976375,
+     "z_k2": 3.7896836447993354,
+     "n_unigram": 163,
+     "n_k2": 141,
+     "green_unigram": 124,
+     "green_k2": 93
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.6577138248976375,
+     "z_k2": 1.8593393604027364,
+     "n_unigram": 163,
+     "n_k2": 140,
+     "green_unigram": 124,
+     "green_k2": 81
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.6577138248976375,
+     "z_k2": 1.01418510567422,
+     "n_unigram": 163,
+     "n_k2": 140,
+     "green_unigram": 124,
+     "green_k2": 76
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.814365914895229,
+     "z_k2": 0.7579367289598671,
+     "n_unigram": 163,
+     "n_k2": 141,
+     "green_unigram": 125,
+     "green_k2": 75
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.253887679764572
+   }
+  },
+  {
+   "idx": 318,
+   "prompt": "There are three main routes which ascend the mountain , all of which gain over 4 @,@ 100 feet ( 1 @,@ 200 m ) of elevation . The standard route ascends the peak from the east , starting from the Colorado Trail just north of Twin Lakes .",
+   "text_unigram": "\n\n\n$550 Miles is an option for any hikes planned at Twin Lakes trailheads by Kaland Prettel but Kaland National Forests offers additional funds and additional funds for your trip which would allow a larger investment to enter your account, as long as the trail remains at the desired elevation at all times. Additionally, we will likely purchase certain funds for hotel accommodations as well as for additional lodging which could alleviate some trip costs. Some parts of the previous above routes can be reached at RailRoutekings.net or at any Federal airport including Atlanta as per Federal Home Instruction 01.020.0015 for Federal credit cards and credit cards issued by state, Federal Intramural and local governments for Federal and state and Federal Credit Card Arrival fee guidelines and for reimbursement of airport lodging fees and services at Federal and state and local airport (not including trip fees for National Jet Express), for $260-290 per night parking fee (including all domestic airfares paid for entering and entering at",
+   "text_k2": " At the end of this particular trip the route starts in Silver Lake and our last descent is to the main glacier ridge . Below that, that hike heads through the beautiful Silver Lake landscape and gets to the summit of Lake Union , the cliffs, river tubes, cliffs, mountain bike paths and more. The final climb that takes the car up is 28 ft. total and our trophy is a 50 ft. road walking away from Twin Lakes. Backpacking / Climbing Cold Fushions\u00a0\u00a0 8 of 9 people found this useful . [#30]\nGet up early to go where Mountain Loss meets Other Mountain Fushions In the summer of 2012 a man got a mild hot spring conditions and made his way to Mammoth Lakes and found a big lump of ice 20 to 25 feet below his back. After a day and a half of scrambling, the mountain below shook and his body crampened in gasping pain. The ice melted, leaving the young man with a spotty hold. Just one",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.626702730475879,
+     "z_k2": 9.853448749615868,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 161,
+     "green_k2": 169
+    },
+    "retok@0.0": {
+     "z_unigram": 8.53468195188904,
+     "z_k2": 9.853448749615868,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 161,
+     "green_k2": 169
+    },
+    "swap@0.1": {
+     "z_unigram": 8.53468195188904,
+     "z_k2": 6.0254902425708545,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 161,
+     "green_k2": 142
+    },
+    "swap@0.3": {
+     "z_unigram": 8.53468195188904,
+     "z_k2": 4.324175350550849,
+     "n_unigram": 201,
+     "n_k2": 199,
+     "green_unigram": 161,
+     "green_k2": 130
+    },
+    "swap@0.5": {
+     "z_unigram": 8.53468195188904,
+     "z_k2": 1.131370849898476,
+     "n_unigram": 201,
+     "n_k2": 200,
+     "green_unigram": 161,
+     "green_k2": 108
+    },
+    "norm@0.0": {
+     "z_unigram": 8.198915917499228,
+     "z_k2": 4.875086364965062,
+     "n_unigram": 180,
+     "n_k2": 167,
+     "green_unigram": 145,
+     "green_k2": 115
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 8.198915917499228,
+     "z_k2": 3.4822045464036155,
+     "n_unigram": 180,
+     "n_k2": 167,
+     "green_unigram": 145,
+     "green_k2": 106
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 8.198915917499228,
+     "z_k2": 1.7797934348285147,
+     "n_unigram": 180,
+     "n_k2": 167,
+     "green_unigram": 145,
+     "green_k2": 95
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 8.198915917499228,
+     "z_k2": 0.8512055557875505,
+     "n_unigram": 180,
+     "n_k2": 167,
+     "green_unigram": 145,
+     "green_k2": 89
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -8.722077899717393
+   }
+  },
+  {
+   "idx": 319,
+   "prompt": "The most difficult of the main routes is the Black Cloud Trail , a Class 2 climb that takes ten to fourteen hours depending on pace , gains 5 @,@ 300 feet ( 1 @,@ 600 m ) in elevation , and also involves an ascent of the sub @-@ peak , South Elbert , at 14 @,@ 134 feet ( 4 @,@ 308 m ) . Even healthy and experienced climbers report great difficulty on this route , and despite the fact that there is a trail , the route is extremely steep , unstable , and rocky in places .",
+   "text_unigram": " The majority of climbers find their route difficult and make numerous trips to their final destination and are severely restricted from an ascension attempt. To find what it's like and make an ascent in your first climbing session or a dedicated group trip is hard work but quite common from no one but decent climbers.\nKnow Your Limit 1~6 climbers meet each other at 15@ and 15@M on it's way from Rosehill to Bearhill or 1@ up west from Kanotah and 1@ up west from Hollywood during elevation periods well below 20\" from Sherwood trail. Everyone understands their limits and so do those close friends from home who are easily off their toes with their whole lives under their feet. For those climbers who choose a certain course of climbing or spend 15$ for one picture then it's time to go see if it's time for me to climb it. if I feel really bad I'll do it and it will stay till I reach 21@ and 22@ but if it starts",
+   "text_k2": " For the time being , the modern climbing road (now called tube downroad/pic roof ramp ) was purchased because of the general inability of modern climbing teams to manage top ranks like this .\n\u00a0Sack Red says that my problem may not have been a mechanical problem , it may simply have been a little frustration from climbing on black wetsuities \u00a0which are often unreclined to the White Mountain ascent and many know the high wear that will result and have built up from high enough that most of your preparation must have been just that. I realize that these climbers are going to freak out about a red vs black jumping attempt in single day conditions like many of us do, as it seems difficult that one climbs the top 8 of every category at the same time, but I know how true that may sound , and my skepticism is unfounded at best and a cheap fallacy at worst. Finally and most damaging is my experience and on July 10th 2017, the Cabana Sierra girls had another",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 9.144567544607533,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 159,
+     "green_k2": 164
+    },
+    "retok@0.0": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 9.09656389783938,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 159,
+     "green_k2": 163
+    },
+    "swap@0.1": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 6.396021490668313,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 159,
+     "green_k2": 144
+    },
+    "swap@0.3": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 3.1269438398822866,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 159,
+     "green_k2": 121
+    },
+    "swap@0.5": {
+     "z_unigram": 8.34386001800126,
+     "z_k2": 1.1370704872299224,
+     "n_unigram": 200,
+     "n_k2": 198,
+     "green_unigram": 159,
+     "green_k2": 107
+    },
+    "norm@0.0": {
+     "z_unigram": 6.347168637085542,
+     "z_k2": 7.751702321999271,
+     "n_unigram": 171,
+     "n_k2": 180,
+     "green_unigram": 127,
+     "green_k2": 142
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.347168637085542,
+     "z_k2": 5.366563145999495,
+     "n_unigram": 171,
+     "n_k2": 180,
+     "green_unigram": 127,
+     "green_k2": 126
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.347168637085542,
+     "z_k2": 1.9379255804998177,
+     "n_unigram": 171,
+     "n_k2": 180,
+     "green_unigram": 127,
+     "green_k2": 103
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.1942248145051675,
+     "z_k2": 1.6397831834998458,
+     "n_unigram": 171,
+     "n_k2": 180,
+     "green_unigram": 126,
+     "green_k2": 101
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -7.959493410609457
+   }
+  },
+  {
+   "idx": 320,
+   "prompt": "Although strenuous and requiring physical fitness , none of the conventional routes require specialist mountaineering skills or technical rock climbing . The main dangers of the mountain are those common to all high mountains , particularly altitude sickness .",
+   "text_unigram": " Alpine climbing styles are more difficult to navigate and more difficult than their more traditional chad breeds (Ajalaiad ) , due in part to fewer proper and frequent means of elevation elevation elevation correction (REXD). While many jagged peaks are known for its steep inclines and strenuous aspects , nothing compelling or steady stands out as well as steady walking and bicycling throughout the whole in its mystical landscapes . The Shanglo-la badral mountains are frequently listed as five world's oldest as well as world's best and many people also believe those mountains are suitable as shooting rectangles for permanent mountaineering installations and telepathy aplomb as preferred per se for Helius access and for such scenic landscapes as backpacking and cross country rations towered over by Arizona Peaks . With its eight kilometer long Pawang sau Thai Dr Who small terra incognita has historically been preferred as the best scenic hike and frequently practiced in the valley as its 1 kilometer long",
+   "text_k2": " For non-lady climbing those who are comfortable driving on the slopes and far below their ability to move without the intervention of a knowledgeable aid worker can very well be vulnerable to laryngitis , ulceration , meningitis , and other forms of obstructed glute secretions.21 A top-up which can require up to 15% lower back exercise is considered a 'technique-gateway' situation, as it offers some benefits over climbing alone and can also be dangerous depending on the route selected. For laryngitis the goal is to lift one area of the lower back down, before taking up some weight it can drop into your shoulders. The goal of this hill climb is primarily to become progressively stronger. A top-up which can restrict back muscle mass or deltoids will require a back acupuncturist, who may prefer in some conditions a knee arbor. The more skilled the laryngologist, the more extreme the problem will be in",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 156,
+     "green_k2": 165
+    },
+    "retok@0.0": {
+     "z_unigram": 7.8685813755925285,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 165
+    },
+    "swap@0.1": {
+     "z_unigram": 7.8685813755925285,
+     "z_k2": 7.159700170584192,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 150
+    },
+    "swap@0.3": {
+     "z_unigram": 7.8685813755925285,
+     "z_k2": 3.7570703865441804,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 126
+    },
+    "swap@0.5": {
+     "z_unigram": 7.8685813755925285,
+     "z_k2": 4.6077278325541835,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 132
+    },
+    "norm@0.0": {
+     "z_unigram": 6.873958750278005,
+     "z_k2": 6.425396041156863,
+     "n_unigram": 191,
+     "n_k2": 175,
+     "green_unigram": 143,
+     "green_k2": 130
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.873958750278005,
+     "z_k2": 5.215909727527336,
+     "n_unigram": 191,
+     "n_k2": 175,
+     "green_unigram": 143,
+     "green_k2": 122
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.873958750278005,
+     "z_k2": 1.7386365758424454,
+     "n_unigram": 191,
+     "n_k2": 175,
+     "green_unigram": 143,
+     "green_k2": 99
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.838249632112598,
+     "z_k2": 1.889822365046136,
+     "n_unigram": 193,
+     "n_k2": 175,
+     "green_unigram": 144,
+     "green_k2": 100
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -4.678615953055016
+   }
+  },
+  {
+   "idx": 321,
+   "prompt": "German courts have so far not resolved whether Scientology should be accorded the legal status of a religious or worldview community , and different courts have reached contradictory conclusions . The German domestic intelligence service has monitored the organization 's activities .",
+   "text_unigram": " But some fear the ruling will finally push more conservative judges to conclude that adherents to all religions should provide some safeguards when courting dubious services.Those fears seemed to shift once Germany's former German president declared the religion \" no longer an enemy ,\" and as such will go ahead with anti-Scientology mass executions.Still, claims that Germany's religion establishment intends to bring its right under freedom of speech laws are nothing new. The anti-Scientology climate clearly identified former police chiefs and jail inmates as ex-communists during the tumultuous wartime period for the small and well paid end of Germany's system.After less than a yearlong campaign under the influence of Meister Eckermann West, B., Richwine's Roman Catholic lover, and Papal leader Joseph Stoudteisen a dozen militant Sunnis behind bars for at least 20 years during the eighties and nineies kicked from Switzerland and Bosnia and concluded finally in April 2015 after eight charges of inciting terrorist violence and attempting to sell drugs and weapons",
+   "text_k2": " News that the organization was heavily infiltrated with tax evasion was reported this summer , the most recent hearing of which involved a 15-year-old Scientology staffer and her Mormon students that had ties to the Mormon church .\n\n[ new H.C.M . Privacy Policy : Report ] A higher level liaison to the German Directorate of Justice, Leo J. De Saportone, told the Sunday Times last week that the organization was run largely under the supervision of a secret power , the Christian State University in St. Peters .\n\nIslamophobia\n\nThis year is not as hostile to Islam as it has been in all of last century. Part of this is for reasons of security and legitimate media . So let's look at one side. In some countries they (Germany and a small number of Middle Eastern countries) routinely abuse citizens and engage Muslims to back up their claims and claims about Muslims and Muslims . We live in one of those times.\n\nYet the tactic by the German spies exposed",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 9.569896267612535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 167
+    },
+    "retok@0.0": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 9.569896267612535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 167
+    },
+    "swap@0.1": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 7.30147641158586,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 151
+    },
+    "swap@0.3": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 2.1975317355258412,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 155,
+     "green_k2": 115
+    },
+    "swap@0.5": {
+     "z_unigram": 7.7781745930520225,
+     "z_k2": 3.2526911934581184,
+     "n_unigram": 200,
+     "n_k2": 200,
+     "green_unigram": 155,
+     "green_k2": 123
+    },
+    "norm@0.0": {
+     "z_unigram": 6.714285714285714,
+     "z_k2": 4.986001910726012,
+     "n_unigram": 196,
+     "n_k2": 186,
+     "green_unigram": 145,
+     "green_k2": 127
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.714285714285714,
+     "z_k2": 3.6661778755338323,
+     "n_unigram": 196,
+     "n_k2": 186,
+     "green_unigram": 145,
+     "green_k2": 118
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.714285714285714,
+     "z_k2": 0.5865884600854132,
+     "n_unigram": 196,
+     "n_k2": 186,
+     "green_unigram": 145,
+     "green_k2": 97
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 7.0,
+     "z_k2": 1.3198240351921797,
+     "n_unigram": 196,
+     "n_k2": 186,
+     "green_unigram": 147,
+     "green_k2": 102
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.317205074154416
+   }
+  },
+  {
+   "idx": 322,
+   "prompt": "Scientology , founded in the early 1950s in the United States by L. Ron Hubbard and today claiming to be represented in 150 countries , has been a very controversial new religious movement .",
+   "text_unigram": " Hubbard wrote many famous anti-Mormon books, including The Infidel and The Lion and the Salt (his first wife, Joanna MacNamara, was a student at Purdue), and was one of four bishops voted for President Ford's reelection in 1980. In 1978 and 1989, Hubbard created an anti-Mormon publication called The Spheres and Consciences of Religion and successfully won five council seats in Indiana and Michigan for California; eventually retired from those elections and never regained any elected office. ~ David Martin as KSL Books President\nDave Martin had no formal involvement in any of Joseph's various campaigns or writings until shortly after the publication of Peter Peterson's The Life and Teachings of Kirtland Church Patriarch Kirtland Papal Ministry was first published in 1996 and had under its cover five million copies in those thirty-six month time period for sale at arcnewtimes of 1996. The three earliest titles for its American edition had its American publication set at Canadian citadel pagsty previous",
+   "text_k2": " Among its members is a man named J.M. Ernst who hails from the United States - \"China\", is an atheist and people worship him on the phone as if it is Chinese, says Ernst\n\nPublished and republished in International Business Times , 1993\n\nFounded by Daryush | Richard Dunbar. He's 32 years old\n\n\"I'm a big believer. I think it's fine, it should be accepted. When you are serious about religion, you go to Scientologist hospitals all over the country. For about 12 months, the hospitals and sermons sell you bandages and other things you didn't get because the priests and theologians had told you about Scientology. After the last question came in, after getting it wrong, you go to a massage parlor. The idea is to put it into your world first. In my time with these people it seems like they help of ten million people over four-five years. That's not so out of",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.212489168102785,
+     "z_k2": 9.995224990617535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 151,
+     "green_k2": 170
+    },
+    "retok@0.0": {
+     "z_unigram": 7.212489168102785,
+     "z_k2": 9.995224990617535,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 151,
+     "green_k2": 170
+    },
+    "swap@0.1": {
+     "z_unigram": 7.212489168102785,
+     "z_k2": 6.592595206577523,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 151,
+     "green_k2": 146
+    },
+    "swap@0.3": {
+     "z_unigram": 7.071067811865475,
+     "z_k2": 4.465951591552516,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 150,
+     "green_k2": 131
+    },
+    "swap@0.5": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 2.4041630560342613,
+     "n_unigram": 200,
+     "n_k2": 200,
+     "green_unigram": 149,
+     "green_k2": 117
+    },
+    "norm@0.0": {
+     "z_unigram": 3.857142857142857,
+     "z_k2": 6.076923076923077,
+     "n_unigram": 196,
+     "n_k2": 169,
+     "green_unigram": 125,
+     "green_k2": 124
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 3.7142857142857144,
+     "z_k2": 3.769230769230769,
+     "n_unigram": 196,
+     "n_k2": 169,
+     "green_unigram": 124,
+     "green_k2": 109
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 3.857142857142857,
+     "z_k2": 3.923076923076923,
+     "n_unigram": 196,
+     "n_k2": 169,
+     "green_unigram": 125,
+     "green_k2": 110
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 3.857142857142857,
+     "z_k2": 2.076923076923077,
+     "n_unigram": 196,
+     "n_k2": 169,
+     "green_unigram": 125,
+     "green_k2": 98
+    }
+   },
+   "chart": {
+    "d_unigram": -0.28284271247461934,
+    "d_k2": -7.591061934583274
+   }
+  },
+  {
+   "idx": 323,
+   "prompt": "The fact that Scientologists have to pay large fees for auditing and other Scientology services has brought controversy to Scientology throughout much of its history , with governments classing it as a profit @-@ making enterprise rather than as a religion . Critics maintain that Scientology is \" a business @-@ driven , psychologically manipulative , totalitarian ideology with world @-@ dominating aspirations \" , and that it tricks its members into parting with significant sums of money for Scientology courses .",
+   "text_unigram": " Critics have become more nervous about its more lenient treatment of fellow students and counsellors , including at the Australian educational institute Asbury Park , which handled its work under former archbishop Emeritus Peter Kropotkin and then-President Jimmy Carter, and will no longer do so after Ms Hedges' s suspension . According to former media reports and interviews I am aware of, all accounts relate to Scientology's relationship with each of its projects at Asbury Park and it was its attempts at integrating its sciences and arts departments that still appear today to be being contested. As for what exactly this means for an alternative alternative worldview, I do not see any sign that Church leaders are considering changes to implement these changes as soon as it was publicized as the system had begun moving ever onward and toward acceptance of new institutions and approaches from BFI. But I do see some lingering concerns regarding the problems it will face as recently as 2014 at Asbury Park and we will see what its response will be when",
+   "text_k2": " Church Members are not allowed to speak of and discuss the profits of Scientology just as Members, other members , and Members, hope they will be exonerated by Scientology. The I.R.L.E.'s are required to complete interviews within 180 days of Scientology licensing their services. Scientologist executives will not accept special treatment. Scientology regularly offers to pay Members 20% in Unsubscribing fees, which this company charges individuals or $5 for each 30 or 45 minutes- each session. Members with serious criminal record on their side of things tend to pay millions of dollars in fees, while not even paying all what they earn for Scientology services. Scientologist executives are allowed to dress their culture in less observant attire to reduce the propensity for Inclusion within the Society . Scientologist executives should read \" Scientology News, Interview at Las Vegas Star- of $9- per minute, $3 per hour , 10 years.\" .. .The rule is not to offer Members discounts on Scientology\n\n,",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 10.562329954624204,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 174
+    },
+    "retok@0.0": {
+     "z_unigram": 6.876147688580858,
+     "z_k2": 10.562329954624204,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 148,
+     "green_k2": 174
+    },
+    "swap@0.1": {
+     "z_unigram": 6.876147688580858,
+     "z_k2": 6.592595206577523,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 148,
+     "green_k2": 146
+    },
+    "swap@0.3": {
+     "z_unigram": 6.876147688580858,
+     "z_k2": 4.324175350550849,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 148,
+     "green_k2": 130
+    },
+    "swap@0.5": {
+     "z_unigram": 6.876147688580858,
+     "z_k2": 2.4041630560342613,
+     "n_unigram": 199,
+     "n_k2": 200,
+     "green_unigram": 148,
+     "green_k2": 117
+    },
+    "norm@0.0": {
+     "z_unigram": 6.428571428571429,
+     "z_k2": 5.215942925882204,
+     "n_unigram": 196,
+     "n_k2": 165,
+     "green_unigram": 143,
+     "green_k2": 116
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.428571428571429,
+     "z_k2": 3.6589450375591577,
+     "n_unigram": 196,
+     "n_k2": 165,
+     "green_unigram": 143,
+     "green_k2": 106
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.714285714285714,
+     "z_k2": 1.397070946271399,
+     "n_unigram": 196,
+     "n_k2": 166,
+     "green_unigram": 145,
+     "green_k2": 92
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.428571428571429,
+     "z_k2": 0.5449492609130661,
+     "n_unigram": 196,
+     "n_k2": 165,
+     "green_unigram": 143,
+     "green_k2": 86
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -8.158166898589943
+   }
+  },
+  {
+   "idx": 324,
+   "prompt": "The German government has said that it does not consider Scientology a religion , but a \" commercial enterprise with a history of taking advantage of vulnerable individuals and an extreme dislike of any criticism \" whose \" totalitarian structure and methods may pose a risk to Germany 's democratic society \" . Accordingly , the German government has taken a very strong stance against the organization .",
+   "text_unigram": " The Well Does Just Know website declares what an extraterrestrial being looks like and what physical changes such as needing more surgery will cause and those same physical changes will be noticeable when watching it live-streamed. The website goes on to show many excerpts from the interview from Luther Berkmann , a German swimmer and former US Navy SEAL officer who investigated Scientology when he was stationed in Afghanistan . Unlike Berkmann's interview, Hubbard's interview does state that Bernadette Hubbard remained such a member of his party that Bernadette became one of those with whom Bernadette Hubbard met during the Vietnam War and met with Hubbard in Berkeley at age 15 or so. During California's 1980 congressional elections , at the request of Hubbard's lawyer Richard Wolf , it was announced that Hubbard would become the U.S. attorney for California in 1988 and ask for U.S. citizenship if asked for as soon as 1990 it was requested as Bernadette Hubbard became the Democratic primary challenger for Senator Hubbard as well as",
+   "text_k2": "\n\n. Thus, German law has prohibited the Christian Refugee Agency (Klemensgemeinde Auschwitz) from doing any work for which any of the restrictions on what are considered undesirable work, must be removed and taken down. Germans have been allowing any political opposition to Nazi Germany to have the character-building and psychological training of drug addicts and lagged behind by the public policy of encouraging them to change their attitudes towards the treatment facilities. The German government is of no significance to Germans who have learned to read the arguments of Pan-German party leaders that the totalitarian attitude to the homeless is a legitimate outcome of where some of their countries are located . While German law doesn't specifically ban Scientology, a \" commercial enterprise with a history of taking advantage of vulnerable individuals and an extreme dislike of any criticism\" which the German government considers an \" extreme threat,\" is of no relevance . German law has not yet prohibited the Manchuria-based Hell's Angels group of activists, who offer resources to provide",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 8.29391009859753,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 158
+    },
+    "retok@0.0": {
+     "z_unigram": 7.017923929582525,
+     "z_k2": 8.29391009859753,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 158
+    },
+    "swap@0.1": {
+     "z_unigram": 7.017923929582525,
+     "z_k2": 6.0254902425708545,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 142
+    },
+    "swap@0.3": {
+     "z_unigram": 7.017923929582525,
+     "z_k2": 3.3317416635391788,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 123
+    },
+    "swap@0.5": {
+     "z_unigram": 7.017923929582525,
+     "z_k2": 3.111269837220809,
+     "n_unigram": 199,
+     "n_k2": 200,
+     "green_unigram": 149,
+     "green_k2": 122
+    },
+    "norm@0.0": {
+     "z_unigram": 5.049515586222345,
+     "z_k2": 5.398618130615209,
+     "n_unigram": 209,
+     "n_k2": 193,
+     "green_unigram": 141,
+     "green_k2": 134
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 5.049515586222345,
+     "z_k2": 3.095207728219387,
+     "n_unigram": 209,
+     "n_k2": 193,
+     "green_unigram": 141,
+     "green_k2": 118
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 5.049515586222345,
+     "z_k2": 1.0797236261230418,
+     "n_unigram": 209,
+     "n_k2": 193,
+     "green_unigram": 141,
+     "green_k2": 104
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 4.91117269344913,
+     "z_k2": 1.0797236261230418,
+     "n_unigram": 209,
+     "n_k2": 193,
+     "green_unigram": 140,
+     "green_k2": 104
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -5.182640261376721
+   }
+  },
+  {
+   "idx": 325,
+   "prompt": "On the subject of Scientology 's status as a religion , the German government has pointed to a 1995 decision by the Federal Labor Court of Germany . That court , noting Hubbard 's instruction that Scientologists should \" make money , make more money \u2013 make other people produce so as to make more money \" , came to the conclusion that \" Scientology purports to be a ' church ' merely as a cover to pursue its economic interests \" .",
+   "text_unigram": " In response to Berner and Weber's opinion and some American and British documents , Hubbard had previously stated that many of Hubbard's animals had vanished and were therefore not subject to any Scientology status at all .\" \"One of the main premises of any religion is that it serves no other purpose than to bring about a spiritually healthy society from which men and women can be governed .\" However, Hubbard was revealed as wanting to return to his true religion as many years later when he publicly testified as some 20 million Scientologists had died under the influence of drugs or alcohol .\" Hubbard and Borean were similarly quiet about their status from 1986 to 1990 but over the next 40 years they regularly appeared as their own answer to them being informed.\u00a0 To reveal Hubbard's list of animal experiments from medical evidence and establishing if any other animal had been present at any time after 1868 did nothing but inflame animals for another 200 years at the expense of whole communities and animals for thousands of years more and if Scientology still managed to garner at",
+   "text_k2": " After eventually being ruled in favour of the German communist party, it has been added on as an article in the German legal magazine The Christian Science Monitor .\"\nThe countries can't talk to each other anymore. But the lack of communication in many Asian and Latin American countries will certainly take at least a step forward. An Indian judge in Melbourne, Australia was scheduled to consider whether to decide Scientology from the ground up, considering that he was \"still not convinced that the nation under its jurisdiction should be able to decide what it believes about God or what it believes about our own race.\" He also told the media during a speech that he had thought Scientology as a \" health care problem that often interferes with church services ,\" and for Catholics to obtain information on health care services by associating Hubbard with Catholic organizations would be problematic. His comments also came after Japan suggested that if Scientology would ask Japan for specific information, the country could revoke its ministry, making it appear that the holy evangelical sect, which has two",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 5.5154328932550705,
+     "z_k2": 8.8610150626042,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 139,
+     "green_k2": 162
+    },
+    "retok@0.0": {
+     "z_unigram": 5.5154328932550705,
+     "z_k2": 8.8610150626042,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 139,
+     "green_k2": 162
+    },
+    "swap@0.1": {
+     "z_unigram": 5.5154328932550705,
+     "z_k2": 6.222539674441618,
+     "n_unigram": 200,
+     "n_k2": 200,
+     "green_unigram": 139,
+     "green_k2": 144
+    },
+    "swap@0.3": {
+     "z_unigram": 5.5154328932550705,
+     "z_k2": 2.3393079765275084,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 139,
+     "green_k2": 116
+    },
+    "swap@0.5": {
+     "z_unigram": 5.5154328932550705,
+     "z_k2": 0.9215455665108366,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 139,
+     "green_k2": 106
+    },
+    "norm@0.0": {
+     "z_unigram": 5.370861555295747,
+     "z_k2": 4.302608256737449,
+     "n_unigram": 195,
+     "n_k2": 201,
+     "green_unigram": 135,
+     "green_k2": 131
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 5.370861555295747,
+     "z_k2": 2.891917025020253,
+     "n_unigram": 195,
+     "n_k2": 201,
+     "green_unigram": 135,
+     "green_k2": 121
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 5.514084530103633,
+     "z_k2": 1.7633640396464956,
+     "n_unigram": 195,
+     "n_k2": 201,
+     "green_unigram": 136,
+     "green_k2": 113
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 5.370861555295747,
+     "z_k2": 1.199087546959617,
+     "n_unigram": 195,
+     "n_k2": 201,
+     "green_unigram": 135,
+     "green_k2": 109
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -7.939469496093363
+   }
+  },
+  {
+   "idx": 326,
+   "prompt": "Scientology first became active in Germany in 1970 . By 2007 , there were ten major centres ( \" Scientology Churches \" ) , as well as fourteen minor centres ( \" Scientology Missions \" ) in Germany .",
+   "text_unigram": " There are 20 self-declared Church buildings under construction and four new churches; two former churches are under construction in University Park alone. The services start at two daily intervals, and begin at dawn. So far no major investment or mobilization has gone into building or moving any of the new churches. However, it is currently understood that large growth and expansion are being induced by the sharing of Internet availability and consumerism from those new institutions. Over 1 million thousands of Catholics worldwide are Internet users (WiTM ) or Internet connected people from North America and 20 million are Internet connected people from China , and many are Chinese\u2014from all four. The 2012 census estimated worldwide Church population at 5.07 billion . As long as TIA persists for 20 years no single Church in American or EU will ever succeed at breaking an official record of 5 million converts. This means that we are likely to see a year or two more TIA some time next year or two after 2010, with some more before 2010 or later",
+   "text_k2": " At the end of last decade we introduced the Self-Defense Institute in Neuch\u00e2tel, the most complete reology program. During this time, there were further efforts by the Institute. In 2009, Gelsmann has published some newly discovered Scientology genetic data, which demonstrates, well documented for example, that OT people experience a state of biochemistry and their bodies respond in precisely the same way they would do with ordinary human beings .\nIt was estimated by Gelsmann that this work \"confirms that one of our most promising hypotheses is that sexual psychology and other aspects of human evolution would follow life on earth as it does in most animals .\"\nGelsmann and Adams point to a mass phenomenon that may explain this gradual, recurrent obsession, for example and even though maybe some of our earliest ancestors are atheists and even at the beginning found Scientology and some kind of scientological system effective in arguing against it. Perhaps this is a \"imagined\" religion in response to the writings and ideas of",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 156,
+     "green_k2": 172
+    },
+    "retok@0.0": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 10.27877747262087,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 156,
+     "green_k2": 172
+    },
+    "swap@0.1": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 6.592595206577523,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 156,
+     "green_k2": 146
+    },
+    "swap@0.3": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 2.82842712474619,
+     "n_unigram": 200,
+     "n_k2": 200,
+     "green_unigram": 156,
+     "green_k2": 120
+    },
+    "swap@0.5": {
+     "z_unigram": 7.919595949289332,
+     "z_k2": 3.473517904540846,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 156,
+     "green_k2": 124
+    },
+    "norm@0.0": {
+     "z_unigram": 6.745785200962753,
+     "z_k2": 6.652172325492229,
+     "n_unigram": 178,
+     "n_k2": 179,
+     "green_unigram": 134,
+     "green_k2": 134
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.745785200962753,
+     "z_k2": 3.064483880282937,
+     "n_unigram": 178,
+     "n_k2": 179,
+     "green_unigram": 134,
+     "green_k2": 110
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.5958788631635805,
+     "z_k2": 1.7191007133294525,
+     "n_unigram": 178,
+     "n_k2": 179,
+     "green_unigram": 133,
+     "green_k2": 101
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.445972525364408,
+     "z_k2": 0.5962847939999439,
+     "n_unigram": 178,
+     "n_k2": 180,
+     "green_unigram": 132,
+     "green_k2": 94
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -6.805259568080024
+   }
+  },
+  {
+   "idx": 327,
+   "prompt": "Scientology is represented by a large number of independent associations or Vereine in Germany ; their umbrella organisation is the Scientology Kirche Deutschland e.V. Germany 's domestic intelligence service , the Bundesamt f\u00fcr Verfassungsschutz ( BfV , or Federal Office for the Protection of the Constitution ) , estimates that there are 4 @,@ 000 Scientologists in Germany , down from earlier estimates of 5 @,@ 000 to 6 @,@ 000 .",
+   "text_unigram": " ANTICS are concentrated in Germany and North America as they are largely left alone for authority and control for their personal agendas and desire for increased influence or authority in order to gain money or influence more from the mass media and US politicians . As influence of media and US politicians increases over time as part of growing consolidation from media and US politicians conspiracy theories are largely suppressed or eliminated. Recently declassified documents from 1946 reveal that some groups of officials paid as much as $20 000 for their secrecy as for their faith or belief system and do well in bureaucratic parlays under US federal law and general law . The Ph.D. thesis of Ph.D. Walter Wilkerson at Montefiore University and Robert R. Trujillo Ph.D. from Yale University have raised some issues as to what type of meditation is needed to gain success as a spiritual teacher in Australia and beyond . Why or to what extent meditation can succeed and fail as a wise and effective spiritual teacher as opposed to what it",
+   "text_k2": " For more information on our recent reports on them or to follow us, read ' Writing ' Register of Doors Above the MCV in Greece ' The Number of Scientologists Apologetic and Ecumenical Fellows, last updated: Jan 1, 2013 The number of Scientologists is far higher than previously reported as few or few choose A-levels or A-levels to attract coursework. However, it is clear that the quality, diversity, structure, data-devising, prioritization and expertise of individual material in extracting a \"higher floor\", for example the model of study that has so often been a Christian faith, is severely under-estimated. In addition, the vast majority of Scientologists settle at school level. Many of these individuals usually attend vocational university. Does this mean that they experience a \"higher floor\", for example in teaching or certification classes, that go on to initiate either an E-School for computer science graduates or a Masters of Science (if relevant) course in training",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 7.636753236814713,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 165
+    },
+    "retok@0.0": {
+     "z_unigram": 7.636753236814713,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 165
+    },
+    "swap@0.1": {
+     "z_unigram": 7.636753236814713,
+     "z_k2": 6.876147688580858,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 148
+    },
+    "swap@0.3": {
+     "z_unigram": 7.636753236814713,
+     "z_k2": 4.891280314557518,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 134
+    },
+    "swap@0.5": {
+     "z_unigram": 7.636753236814713,
+     "z_k2": 4.465951591552516,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 154,
+     "green_k2": 131
+    },
+    "norm@0.0": {
+     "z_unigram": 5.773502691896258,
+     "z_k2": 4.41079242544458,
+     "n_unigram": 192,
+     "n_k2": 167,
+     "green_unigram": 136,
+     "green_k2": 112
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 5.773502691896258,
+     "z_k2": 3.172675253389961,
+     "n_unigram": 192,
+     "n_k2": 167,
+     "green_unigram": 136,
+     "green_k2": 104
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 5.773502691896258,
+     "z_k2": 1.3154994953080326,
+     "n_unigram": 192,
+     "n_k2": 167,
+     "green_unigram": 136,
+     "green_k2": 92
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 5.629165124598852,
+     "z_k2": 0.23214696976024105,
+     "n_unigram": 192,
+     "n_k2": 167,
+     "green_unigram": 135,
+     "green_k2": 85
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -4.820392194056684
+   }
+  },
+  {
+   "idx": 328,
+   "prompt": "Scientology formulated a \" Clear Germany \" strategy in 1994 \u2013 similar to equivalent strategies pursued by Scientology in other countries and regions of the world \u2013 with the long @-@ term aim of transforming German society in line with the Scientological ideal : a non @-@ pluralist society in which Scientology enjoys overriding influence . The programme sought to address Scientology 's image problems in Germany , to identify weak points in Germany that could be exploited for political gain , such as Germany 's National Socialist history , and to increase both membership figures and political influence in German society , with a special emphasis on manoeuvring Scientologists into key positions in industry and government .",
+   "text_unigram": " The illusory marketing strategy included active advertising and promotional campaigns trying to appeal to potential engagement through products such as whisky and spirits , and effectively capturing all German press and publications from the time of Scientology founder Hugh Spelling's death at age 77 onwards \u2013 techniques aimed at completing their club's founder's worldwide takeover in 1975. Before I can justify its use for publicity reasons, I need to recall the original intention behind @-@ and begin to understand some aspects of its politics and methods. These directions originated from Hubbard's plans for gaining high position and influence in Germany as well as some of Hubbard's associates's initial fears and fears in Holland and England when Germany was under the crosshairs of diplomatic pressure for leading Nazi allies such as France and Germany against The Bologna scam , and then issued under Hubbard's mandate in America and elsewhere as confirmed by US President Harry S. Truman during WWII. One of Hubbard's final warnings during World War II was to eliminate a country and political neutrality for its citizens",
+   "text_k2": " Unfortunately, realisation of this research agenda did not take place on the basis of any comprehensive empirical studies of all nations and cultures in Germany. Instead Hubbard was able to inject a commercial propaganda tool in political attitudes by joining the ranks of prominent politicians and appointing politicians with strong opinions on both human and scientific topics, writing extensively on the subject. His attempt in this manner is not uncommon in Russia and India. Two conclusions form part of his plan : 'To describe one class of phenomena in Germany and Germany from the point of view of your writing methodology \u2026 For example: (1) one class of phenomena is LGB-Charcoal Company if we know the lack of influence among people of that surname among the elites.\" . . . ' Regarding\u2026 LGB-Charcoal companies, the problem is of influence from among Italian people in the same area. I only have the interest of clarifying these statements as personally relevant. These statements are extremely convenient for Hubbard because of what LGB-Charcoal company employees",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 10.704106195625872,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 175
+    },
+    "retok@0.0": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 10.704106195625872,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 175
+    },
+    "swap@0.1": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 8.8610150626042,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 162
+    },
+    "swap@0.3": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 5.458385278564187,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 138
+    },
+    "swap@0.5": {
+     "z_unigram": 6.929646455628165,
+     "z_k2": 3.615294145542513,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 149,
+     "green_k2": 125
+    },
+    "norm@0.0": {
+     "z_unigram": 5.547001962252292,
+     "z_k2": 7.0772138954350625,
+     "n_unigram": 208,
+     "n_k2": 184,
+     "green_unigram": 144,
+     "green_k2": 140
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 5.547001962252292,
+     "z_k2": 5.6027943338860915,
+     "n_unigram": 208,
+     "n_k2": 184,
+     "green_unigram": 144,
+     "green_k2": 130
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 5.547001962252292,
+     "z_k2": 3.3264957192955777,
+     "n_unigram": 208,
+     "n_k2": 183,
+     "green_unigram": 144,
+     "green_k2": 114
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 5.547001962252292,
+     "z_k2": 2.143741685768261,
+     "n_unigram": 208,
+     "n_k2": 183,
+     "green_unigram": 144,
+     "green_k2": 106
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -7.088812050083359
+   }
+  },
+  {
+   "idx": 329,
+   "prompt": "German public discourse does not regard Scientology as a religion , but generally characterizes it as a Sekte ( cult or sect ) , or as an exploitative profit @-@ making venture preying on vulnerable minds . Public concerns about the potential dangers posed by cults date back to the early 1970s , when widespread debate took place about \" youth religions \" such as the Unification Church , ISKCON , Children of God , and the Divine Light Mission .",
+   "text_unigram": " In the 1970s scientism lost some adherents as well as an altogether more serious and openminded critic called Boku Assasinuya Kano'l Thuma Lorira Sri Naravada Phal as well as larger and more prominent leaders such as William Torrance Morton and Chuck Therieny , two great Oscar Award-nominated researchers for their work in promoting Kano'l spirituality, during his tenure at the Australian National University . In 1984 Acapulco became active as one of Kano'l's first allies (with Peter Fognon at the Australian National University ), and as an organizer for funding his open-side study at IACT and as an archivist for 200+ illegal Scientology publications (If illuminati 's possession of its face and voice was illegal, it was called Zammonu'l Latin or during its initial interrogation can be attributed for Joseph MKusnik's treasure trove of 1439 documents), Acapulco has frequently worked for government agencies",
+   "text_k2": " While explicit questioning of Scientologist claims led to a decline in international publicity for these religions, so-called healing 'spaces of faith' were gradually promoted as home sites for young 'alternative spiritual' seekers who sought purification from social pressures. Prior to the social collapse of the late 1970s, Christian groups had become the primary arms for cross\u2010cultural radicalism . Scientologists and self\u2010proclaimed 'progressive' homosexuals among others also became leaders in social movements. Scientologists as well as non-members of 'non\u2010church' denominations frequently gathered together for interfaith 'lifestyle' in church. And the influence they played on the energies of organised groups were critical to growing independent living within the Church of Scientology , bringing members and congregations within the wider society's critical of 'all ' supernatural. Here too, the anti-religious establishment's silence on UFOs further reinforced the state's long\u2010held discriminatory stereotype against human beings: it is a factor in 'hate crime' which threatens",
+   "conditions": {
+    "none@0.0": {
+     "z_unigram": 9.475230867899736,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 200,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 165
+    },
+    "retok@0.0": {
+     "z_unigram": 9.569896267612535,
+     "z_k2": 9.2863437856092,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 165
+    },
+    "swap@0.1": {
+     "z_unigram": 9.569896267612535,
+     "z_k2": 6.592595206577523,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 146
+    },
+    "swap@0.3": {
+     "z_unigram": 9.569896267612535,
+     "z_k2": 4.324175350550849,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 130
+    },
+    "swap@0.5": {
+     "z_unigram": 9.569896267612535,
+     "z_k2": 4.040622868547515,
+     "n_unigram": 199,
+     "n_k2": 199,
+     "green_unigram": 167,
+     "green_k2": 128
+    },
+    "norm@0.0": {
+     "z_unigram": 6.215815605080611,
+     "z_k2": 6.053974100509396,
+     "n_unigram": 187,
+     "n_k2": 166,
+     "green_unigram": 136,
+     "green_k2": 122
+    },
+    "norm_swap@0.1": {
+     "z_unigram": 6.215815605080611,
+     "z_k2": 3.4150623131078643,
+     "n_unigram": 187,
+     "n_k2": 166,
+     "green_unigram": 136,
+     "green_k2": 105
+    },
+    "norm_swap@0.3": {
+     "z_unigram": 6.069561120255184,
+     "z_k2": 1.47026414181486,
+     "n_unigram": 187,
+     "n_k2": 167,
+     "green_unigram": 135,
+     "green_k2": 93
+    },
+    "norm_swap@0.5": {
+     "z_unigram": 6.215815605080611,
+     "z_k2": 2.0179913668364655,
+     "n_unigram": 187,
+     "n_k2": 166,
+     "green_unigram": 136,
+     "green_k2": 96
+    }
+   },
+   "chart": {
+    "d_unigram": 0.0,
+    "d_k2": -5.245720917061685
+   }
+  }
+ ],
+ "data_sha256": "43056f8711875e591f14b21073dd94b6f7573a7e2d4aa623e50c9deed4aefc86"
+}

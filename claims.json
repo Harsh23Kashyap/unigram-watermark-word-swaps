@@ -1,0 +1,138 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Under word swaps at rate 0.5 that keep every word and separator, the Unigram z-score of 30 GPT-2 small texts changed by a mean of -0.023 (95% interval -0.058 to 0.000) relative to the same text after a no-edit round trip; 27 of 30 did not change at all.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary_unigram_swap05_minus_retok/mean",
+    "results/extension/endpoints.json#/primary_unigram_swap05_minus_retok/ci95",
+    "results/extension/endpoints.json#/primary_unigram_swap05_minus_retok/n",
+    "results/extension/endpoints.json#/primary_unigram_swap05_minus_retok/share_exactly_zero",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": ["0.5", "30", "-0.023", "95%", "-0.058", "0.000", "27"]
+  },
+  {
+   "id": "C2",
+   "text": "That interval lies inside the margin fixed in the sealed protocol, plus or minus 0.25 z (1.8 green tokens in 200), so the primary hypothesis is supported; its half-width, 0.029, is inside the 0.10 precision floor.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/margin_z",
+    "results/extension/endpoints.json#/verdict",
+    "results/discriminating-power-v2.json#/precision_floor_ci_halfwidth",
+    "PROTOCOL.md#analysis-plan"
+   ],
+   "display_values": ["0.25", "1.8", "200", "0.029", "0.10"]
+  },
+  {
+   "id": "C3",
+   "text": "Under the same swaps, the K = 2 watermark's z-score changed by a mean of -6.74 (95% interval -7.11 to -6.35), and 0 of 30 texts kept their score.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/ordering_k2_swap05_minus_retok/mean",
+    "results/extension/endpoints.json#/ordering_k2_swap05_minus_retok/ci95",
+    "results/extension/endpoints.json#/ordering_k2_swap05_minus_retok/share_exactly_zero",
+    "results/extension/endpoints.json#/ordering_holds"
+   ],
+   "display_values": ["2", "-6.74", "95%", "-7.11", "-6.35", "0", "30"]
+  },
+  {
+   "id": "C4",
+   "text": "Decoding and re-tokenizing with no edit changed the Unigram z by a mean of -0.068 (95% interval -0.119 to -0.023; 16 of 30 unchanged) and the K = 2 z by -0.093 (-0.157 to -0.036; 18 of 30 unchanged), so every edit is compared with that round trip.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/round_trip_unigram_retok_minus_none",
+    "results/extension/endpoints.json#/round_trip_k2_retok_minus_none"
+   ],
+   "display_values": ["-0.068", "95%", "-0.119", "-0.023", "16", "30", "2", "-0.093", "-0.157", "-0.036", "18"]
+  },
+  {
+   "id": "C5",
+   "text": "Normalization alone (lowercase, keep only a to z and spaces) changed the Unigram z by a mean of -1.20 (95% interval -1.64 to -0.73, n = 30), but Unigram AUC under normalization stayed at 1.000.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/mechanism_unigram_norm_minus_retok",
+    "results/extension/endpoints.json#/auc/norm@0.0/unigram"
+   ],
+   "display_values": ["-1.20", "95%", "-1.64", "-0.73", "30", "1.000"]
+  },
+  {
+   "id": "C6",
+   "text": "Unigram AUC was 1.000 in 9 of 9 attack conditions; K = 2 AUC was 0.996 under swaps at 0.5 and fell to 0.884 (SE 0.045) and 0.779 (SE 0.060) only when normalization was followed by swaps at 0.3 and 0.5.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/cohort-scores.json#/auc_table",
+    "results/extension/endpoints.json#/auc"
+   ],
+   "display_values": ["1.000", "9", "2", "0.996", "0.5", "0.884", "0.045", "0.779", "0.060", "0.3"]
+  },
+  {
+   "id": "C7",
+   "text": "On a 30-prompt development slice the paper's AUC comparison was not reproduced: under swaps at 0.5 the Unigram minus K = 2 AUC gap was 0.013, against 0.279 (OpenGen) and 0.276 (LFQA) in the paper with LLaMA-7B, because AUC saturates at 200 tokens with GPT-2 small.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#verdict",
+    "BASELINE_FIDELITY.md#reported",
+    "results/baseline/dev-scores.json",
+    "results/discriminating-power-v2.json#/ordering_auc_swap05/diff"
+   ],
+   "display_values": ["30", "0.5", "2", "0.013", "0.279", "0.276", "7", "200"]
+  },
+  {
+   "id": "C8",
+   "text": "In the same slice the ordering showed in z-scores: under swaps at 0.5 the median watermarked z fell from 10.00 to 3.22 for K = 2 and moved from 8.20 to 8.06 for Unigram.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#verdict",
+    "results/baseline/dev-scores.json"
+   ],
+   "display_values": ["0.5", "10.00", "3.22", "2", "8.20", "8.06"]
+  },
+  {
+   "id": "C9",
+   "text": "A separately written validator that imports none of the package's code recomputed the 5 paired endpoints and the AUC table from the raw outputs, passed 21 of 21 checks and rejected 7 of 7 planted corruptions; it did not recompute the K = 2, swap or normalization scores from token ids.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/extension-validation.json#/not_checked"
+   ],
+   "display_values": ["5", "21", "7", "2"]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun on the same machine and lockfile regenerated all 30 prompts and matched exactly: 18,000 of 18,000 token ids and 270 of 270 score rows.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/counts/token_ids_compared",
+    "results/rerun.json#/counts/score_rows",
+    "results/rerun.json#/n_differences"
+   ],
+   "display_values": ["30", "18,000", "270"]
+  },
+  {
+   "id": "C11",
+   "text": "The paper reports Unigram AUC of 0.959 to 0.978 under random swaps with LLaMA-7B; this setup differs in model, tokenizer, prompts, length and swap code, and the paper's attack code is not released, so where that loss comes from was not tested here.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md#question",
+    "PROTOCOL.md#validation-scope",
+    "BASELINE_FIDELITY.md#ours"
+   ],
+   "display_values": ["0.959", "0.978", "7"]
+  },
+  {
+   "id": "C12",
+   "text": "Not run: the paper's OpenGen and LFQA files, LLaMA-7B and GPT2-XL, synonym replacement, KGW+23's own code, deletion and replacement on the evaluation prompts, and a rerun on a second machine.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#unrun",
+    "CONTINUATION.md"
+   ],
+   "display_values": ["7", "2", "23"]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+issued 2026-12-01T16:15:41+0530
+exit 143
+finished 2026-12-01T16:22:15+0530
+cancelled 2026-12-01T16:22:17+0530 while still queued for a prt heavy slot (12 heavy jobs on the machine, load average about 135 to 177); results/rerun/ was never created; reason: a 30-prompt GPT-2 regeneration (about 12 to 19 minutes at this load) plus the queue wait does not fit the 12-minute stage box

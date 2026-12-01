@@ -1,0 +1,21 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T15:47:59+0530",
+ "files": {
+  "PROTOCOL.md": "2b18093e0ae62bb62ac2289d91879ac793d75dbde95021a2d7228140ba813e49",
+  "environment/inputs.lock.json": "2b91864f0e86342985a09b174adc7ef919ce3eebd54110154da6b35a379619b7",
+  "environment/pyproject.toml": "c7b551452b15081a45cd54cc803ee45f4651143acccfae60ac6be98f27465804",
+  "environment/uv.lock": "9d75c6ed1e18ca1c870e3f54f27df73d4cb14a44fb3c2dc166b250f492a2d90e",
+  "scripts/_paths.py": "1f1f044b811f034a70bf6b20f77507c93a8d25ed373667af5652a0181962b0f8",
+  "scripts/analyze.py": "40c0ae4338136265f017c7f4d95604b5b52a25ccd551582135f73ebbd232e8ae",
+  "scripts/generate.py": "5c4d1d5ba53e58d297cac3f5da021125e4d99afb2c5307e7285573e9cf1f27f5",
+  "scripts/power_check.py": "dbd7c863fc17c0dc8939eb9060850cf4ec34a01d19d4f838e2c473972d540536",
+  "scripts/run_baseline.py": "cdd4320172bd4dbae6ea529c88dccdc95962e8f9e459b72172b86ddba3e5411f",
+  "scripts/run_extension.py": "548f070af467d1829f94ed6963ce7191c3489f331ee4fdc0718cc8ead882fe2a",
+  "scripts/score.py": "7df402cc4b601c0158b862656097cef4b90cc21a8e8f8b910fec10d0c543e5b2",
+  "src/wm.py": "1f5dbe7fa1992c1230329d4d823efd672c174acbe3cdb4c954d27a28df5f4687",
+  "tests/conftest.py": "d96e860377269da00bb1c2cc506e68e6da8f20d68137f76a5a6857af69712a4b",
+  "tests/test_runners.py": "2de3d950c955949dd481280e6bd53bfe15730b4936d2d7bea84cfa9190b4216e",
+  "tests/test_wm.py": "8d36ee39b9b6f5684436b36023ed97d7f436023c6008e0170b47cfcaff6135e2"
+ }
+}
